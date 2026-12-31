@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 18:43 UTC)",
-  "updatedAtUtc": "2026-12-31T18:43:13.866997Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 19:41 UTC)",
+  "updatedAtUtc": "2026-12-31T19:41:35.899007Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,6 +43,12 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Traders expect three Fed rate hikes by June as inflation risks rise",
+      "link": "https://www.investing.com/news/economy-news/traders-expect-three-fed-rate-hikes-by-june-as-inflation-risks-rise-5109006",
+      "pubDate": "2026-12-31 18:48:21"
+    },
+    {
+      "tag": "MACRO",
       "title": "Fed injects $20.5B in repo facility ahead of year-end",
       "link": "https://www.investing.com/news/economy-news/fed-injects-205b-in-repo-facility-ahead-of-yearend-5108922",
       "pubDate": "2026-12-31 18:06:38"
@@ -70,12 +76,6 @@
       "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
       "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
       "pubDate": "2026-12-31 17:43:04"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Wall St set for weakest year since 2022 as AI jitters, rate hikes weigh",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2026-12-31 17:18:35"
     },
     {
       "tag": "ENERGY",
