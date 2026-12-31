@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 08:27 UTC)",
-  "updatedAtUtc": "2026-12-31T08:27:25.043876Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 09:22 UTC)",
+  "updatedAtUtc": "2026-12-31T09:22:02.057794Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,6 +43,30 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Fed hawkishness, Iran tensions and copper tariffs - What\u2019s moving markets",
+      "link": "https://www.investing.com/news/economy-news/fed-hawkishness-iran-tensions-and-copper-tariffs--whats-moving-markets-5108496",
+      "pubDate": "2026-12-31 09:01:12"
+    },
+    {
+      "tag": "MACRO",
+      "title": "China passes financial law to boost investor protections, curb illegal activity",
+      "link": "https://www.investing.com/news/economy-news/china-passes-financial-law-to-boost-investor-protections-curb-illegal-activity-5108529",
+      "pubDate": "2026-12-31 08:53:37"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Outflows, Iran war end Indian shares\u2019 11-year winning streak; earnings brighten 2027 outlook",
+      "link": "https://www.investing.com/news/economy-news/outflows-iran-war-end-indian-shares-11year-winning-streak-earnings-brighten-2027-outlook-5108507",
+      "pubDate": "2026-12-31 08:42:37"
+    },
+    {
+      "tag": "MACRO",
+      "title": "China passes financial sector law to tighten oversight, protect investors",
+      "link": "https://www.investing.com/news/economy-news/china-passes-financial-sector-law-to-tighten-oversight-protect-investors-5108506",
+      "pubDate": "2026-12-31 08:42:21"
+    },
+    {
+      "tag": "MACRO",
       "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
       "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
       "pubDate": "2026-12-31 08:24:29"
@@ -52,30 +76,6 @@
       "title": "Factbox-Asian financial firms tighten online controls amid cyber threats over holidays",
       "link": "https://www.investing.com/news/economy-news/factboxasian-financial-firms-tighten-online-controls-amid-cyber-threats-over-holidays-5108467",
       "pubDate": "2026-12-31 06:18:26"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Stocks drift, dollar stands tall as AI worries loom over 2027",
-      "link": "https://www.investing.com/news/economy-news/stocks-dip-dollar-stands-tall-as-ai-worries-loom-over-2027-5108446",
-      "pubDate": "2026-12-31 05:12:21"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Trump signs legislation banning Chinese cars from U.S. market, Reuters reports",
-      "link": "https://www.investing.com/news/economy-news/trump-signs-legislation-banning-chinese-cars-from-us-market-reuters-reports-5108456",
-      "pubDate": "2026-12-31 04:20:50"
-    },
-    {
-      "tag": "MACRO",
-      "title": "China\u2019s yuan poised for best year since 2020 as exports, FX inflows fuel gains",
-      "link": "https://www.investing.com/news/economy-news/chinas-yuan-poised-for-best-year-since-2020-as-exports-fx-inflows-fuel-gains-5108455",
-      "pubDate": "2026-12-31 04:18:16"
-    },
-    {
-      "tag": "MACRO",
-      "title": "U.S. to impose 15% tariff on refined copper imports; prices spike",
-      "link": "https://www.investing.com/news/economy-news/us-to-impose-15-tariff-on-refined-copper-imports-prices-spike-5108453",
-      "pubDate": "2026-12-31 03:59:05"
     },
     {
       "tag": "ENERGY",
