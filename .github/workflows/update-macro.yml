@@ -1,0 +1,37 @@
+name: Update Macro-2027 Terminal Data
+
+on:
+  schedule:
+    # Runs every 30 minutes (UTC). Note: GitHub Actions can have a few minutes of scheduling jitter.
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run data updater
+        run: python3 update_data.py
+
+      - name: Commit updated data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "No changes to data.json."
+          else
+            git commit -m "auto: refresh macro data.json ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
