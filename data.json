@@ -1,35 +1,35 @@
 {
-  "timestamp": "DEC 31, 2026 (VERIFIED BASELINE)",
-  "updatedAtUtc": "2026-12-31T05:00:00Z",
-  "mode": "baseline",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 05:38 UTC)",
+  "updatedAtUtc": "2026-12-31T05:38:38.524058Z",
+  "mode": "live_auto",
   "values": {
-    "us10y": 5.09,
+    "us10y": 5.07,
     "oatBund": 145,
-    "brent": 87.34,
-    "wti": 79.13,
+    "brent": 88.09,
+    "wti": 80.9,
     "ttf": 64.82,
     "euStorage": 54.8,
     "gold": 3562,
     "sp500": 7331.44,
     "vix": 16.82,
-    "usdjpy": 162.28,
-    "usdcad": 1.4415,
+    "usdjpy": 161.83,
+    "usdcad": 1.4339,
     "jgb10y": 2.785,
     "coreweave": 928,
     "oracle": 368
   },
   "elNino": {
-    "status": "PEAK WATCH (DEC 2026–FEB 2027)",
-    "anomalyC": "+2.1°C (Sep 2026)",
-    "oddsText": "83% odds ≥+2.5°C peak",
+    "status": "PEAK WATCH (DEC 2026\u2013FEB 2027)",
+    "anomalyC": "+2.1\u00b0C (Sep 2026)",
+    "oddsText": "83% odds \u2265+2.5\u00b0C peak",
     "source": "PreventionWeb / Baseline"
   },
   "fieldMeta": {
-    "us10y": "BASELINE (FRED DGS10 wired)",
-    "brent": "BASELINE (FRED DCOILBRENTEU wired)",
-    "wti": "BASELINE (FRED DCOILWTICO wired)",
-    "usdjpy": "BASELINE (FRED DEXJPUS wired)",
-    "usdcad": "BASELINE (FRED DEXCAUS wired)",
+    "us10y": "FRED DGS10 (2026-12-29)",
+    "brent": "FRED DCOILBRENTEU (2026-12-29)",
+    "wti": "FRED DCOILWTICO (2026-12-29)",
+    "usdjpy": "FRED DEXJPUS (2026-12-24)",
+    "usdcad": "FRED DEXCAUS (2026-12-24)",
     "oatBund": "MANUAL (no free live API)",
     "ttf": "MANUAL (no free live API)",
     "euStorage": "MANUAL (no free live API)",
@@ -40,5 +40,78 @@
     "coreweave": "MANUAL (institutional CDS/spread)",
     "oracle": "MANUAL (institutional CDS/spread)"
   },
-  "headlines": []
+  "headlines": [
+    {
+      "tag": "MACRO",
+      "title": "Stocks drift, dollar stands tall as AI worries loom over 2027",
+      "link": "https://www.investing.com/news/economy-news/stocks-dip-dollar-stands-tall-as-ai-worries-loom-over-2027-5108446",
+      "pubDate": "2026-12-31 05:12:21"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Trump signs legislation banning Chinese cars from U.S. market, Reuters reports",
+      "link": "https://www.investing.com/news/economy-news/trump-signs-legislation-banning-chinese-cars-from-us-market-reuters-reports-5108456",
+      "pubDate": "2026-12-31 04:20:50"
+    },
+    {
+      "tag": "MACRO",
+      "title": "China\u2019s yuan poised for best year since 2020 as exports, FX inflows fuel gains",
+      "link": "https://www.investing.com/news/economy-news/chinas-yuan-poised-for-best-year-since-2020-as-exports-fx-inflows-fuel-gains-5108455",
+      "pubDate": "2026-12-31 04:18:16"
+    },
+    {
+      "tag": "MACRO",
+      "title": "U.S. to impose 15% tariff on refined copper imports; prices spike",
+      "link": "https://www.investing.com/news/economy-news/us-to-impose-15-tariff-on-refined-copper-imports-prices-spike-5108453",
+      "pubDate": "2026-12-31 03:59:05"
+    },
+    {
+      "tag": "MACRO",
+      "title": "China extends tariff suspensions on Canadian farm, seafood goods through 2028",
+      "link": "https://www.investing.com/news/economy-news/china-extends-tariff-suspensions-on-canadian-farm-seafood-goods-through-2028-5108448",
+      "pubDate": "2026-12-31 03:54:17"
+    },
+    {
+      "tag": "MACRO",
+      "title": "China\u2019s factory slump persists in December as demand sags",
+      "link": "https://www.investing.com/news/economy-news/chinas-factory-sector-extends-contraction-in-december-pmi-shows-5108407",
+      "pubDate": "2026-12-31 03:24:30"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "How Exxon and Chevron Could Rewrite Iraq\u2019s Oil Future",
+      "link": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
+      "pubDate": "Wed, 30 Dec 2026 18:00"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "China\u2019s Diesel Exports Set for 40% Jump in January",
+      "link": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
+      "pubDate": "Wed, 30 Dec 2026 14:00"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "China Challenges U.S. AI Dominance With New Global Organization",
+      "link": "https://oilprice.com/Geopolitics/Asia/China-Challenges-US-AI-Dominance-With-New-Global-Organization.html",
+      "pubDate": "Wed, 30 Dec 2026 13:00"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "Russia's Biggest Arctic LNG Plant Slows Before EU Ban",
+      "link": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+      "pubDate": "Wed, 30 Dec 2026 12:00"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "Brazil's Pre-Salt Mero Oilfield Tops 800,000 Barrels a Day",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Brazils-Pre-Salt-Mero-Oilfield-Tops-800000-Barrels-a-Day.html",
+      "pubDate": "Wed, 30 Dec 2026 11:30"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "Recruitment Giant Warns AI Is \u2018Devouring\u2019 British Jobs",
+      "link": "https://oilprice.com/Energy/Energy-General/Recruitment-Giant-Warns-AI-Is-Devouring-British-Jobs.html",
+      "pubDate": "Wed, 30 Dec 2026 11:00"
+    }
+  ]
 }
