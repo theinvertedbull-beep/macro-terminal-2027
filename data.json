@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 09:22 UTC)",
-  "updatedAtUtc": "2026-12-31T09:22:02.057794Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 10:19 UTC)",
+  "updatedAtUtc": "2026-12-31T10:19:53.724687Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,6 +43,12 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Markets in 2026: Bombs, bonds and bots",
+      "link": "https://www.investing.com/news/economy-news/markets-in-2026-bombs-bonds-and-bots-5107292",
+      "pubDate": "2026-12-31 09:48:42"
+    },
+    {
+      "tag": "MACRO",
       "title": "Fed hawkishness, Iran tensions and copper tariffs - What\u2019s moving markets",
       "link": "https://www.investing.com/news/economy-news/fed-hawkishness-iran-tensions-and-copper-tariffs--whats-moving-markets-5108496",
       "pubDate": "2026-12-31 09:01:12"
@@ -72,22 +78,16 @@
       "pubDate": "2026-12-31 08:24:29"
     },
     {
-      "tag": "MACRO",
-      "title": "Factbox-Asian financial firms tighten online controls amid cyber threats over holidays",
-      "link": "https://www.investing.com/news/economy-news/factboxasian-financial-firms-tighten-online-controls-amid-cyber-threats-over-holidays-5108467",
-      "pubDate": "2026-12-31 06:18:26"
-    },
-    {
       "tag": "ENERGY",
       "title": "U.S. Rig Count Posts First Annual Gain Since 2022",
       "link": "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
-      "pubDate": "Thu, 31 Dec 2026 01:53"
+      "pubDate": "Thu, 31 Dec 2026 03:30"
     },
     {
       "tag": "ENERGY",
-      "title": "Oil Prices Jump 4.5% as Trump Weighs New Iran Strikes",
+      "title": "Oil Prices Jump 5.7% as Trump Weighs New Iran Strikes",
       "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
-      "pubDate": "Thu, 31 Dec 2026 01:47"
+      "pubDate": "Thu, 31 Dec 2026 03:28"
     },
     {
       "tag": "ENERGY",
