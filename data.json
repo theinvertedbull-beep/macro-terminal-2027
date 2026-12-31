@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 21:34 UTC)",
-  "updatedAtUtc": "2026-12-31T21:34:33.858973Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 22:36 UTC)",
+  "updatedAtUtc": "2026-12-31T22:36:39.356696Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,15 +43,27 @@
   "headlines": [
     {
       "tag": "MACRO",
-      "title": "US stocks stumble to end 2026, down for fourth straight day",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2026-12-31 21:06:33"
+      "title": "US raises tariff on Canadian passenger vehicles to 35% from 25%",
+      "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
+      "pubDate": "2026-12-31 22:30:19"
     },
     {
       "tag": "MACRO",
-      "title": "New Trump consumer watchdog rescinds plan to slash agency workforce, email says",
+      "title": "Jobs data could provide early 2027 jolt for US stocks",
+      "link": "https://www.investing.com/news/economy-news/jobs-data-could-provide-early-2027-jolt-for-us-stocks-5108602",
+      "pubDate": "2026-12-31 22:00:20"
+    },
+    {
+      "tag": "MACRO",
+      "title": "New Trump consumer watchdog chief rescinds plan to cut agency staff, email says",
       "link": "https://www.investing.com/news/economy-news/new-trump-consumer-watchdog-rescinds-plan-to-slash-agency-workforce-email-says-5109068",
-      "pubDate": "2026-12-31 20:30:20"
+      "pubDate": "2026-12-31 21:42:16"
+    },
+    {
+      "tag": "MACRO",
+      "title": "US stocks stumble to end 2026, down for fourth straight day",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2026-12-31 21:36:30"
     },
     {
       "tag": "MACRO",
@@ -66,16 +78,10 @@
       "pubDate": "2026-12-31 19:54:58"
     },
     {
-      "tag": "MACRO",
-      "title": "Traders expect three Fed rate hikes by June as inflation risks rise",
-      "link": "https://www.investing.com/news/economy-news/traders-expect-three-fed-rate-hikes-by-june-as-inflation-risks-rise-5109006",
-      "pubDate": "2026-12-31 19:24:57"
-    },
-    {
-      "tag": "MACRO",
-      "title": "China passes financial sector law to tighten oversight, protect investors",
-      "link": "https://www.investing.com/news/economy-news/china-passes-financial-sector-law-to-tighten-oversight-protect-investors-5108506",
-      "pubDate": "2026-12-31 18:06:26"
+      "tag": "ENERGY",
+      "title": "Trump\u2019s Proposed 50% Tariffs Threaten North America\u2019s Auto Industry",
+      "link": "https://oilprice.com/Energy/Energy-General/Trumps-Proposed-50-Tariffs-Threaten-North-Americas-Auto-Industry.html",
+      "pubDate": "Thu, 31 Dec 2026 16:00"
     },
     {
       "tag": "ENERGY",
@@ -106,12 +112,6 @@
       "title": "Oil Prices Jump 5.7% as Trump Weighs New Iran Strikes",
       "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
       "pubDate": "Thu, 31 Dec 2026 03:28"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "China\u2019s Diesel Exports Set for 40% Jump in January",
-      "link": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
-      "pubDate": "Wed, 30 Dec 2026 14:00"
     }
   ]
 }
