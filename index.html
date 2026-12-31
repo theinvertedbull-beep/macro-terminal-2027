@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MACRO-2027 TERMINAL // 5-Institution Quant Monitor</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #0a0b0d;
+      --bg-panel: #111317;
+      --bg-panel-alt: #161920;
+      --border-hair: #242830;
+      --border-hi: #3a404c;
+      --amber: #ff8c00;
+      --amber-dim: rgba(255, 140, 0, 0.14);
+      --green: #00d26a;
+      --red: #ff3b30;
+      --yellow: #f5c518;
+      --cyan: #38bdf8;
+      --text-pri: #e8ecf1;
+      --text-sec: #9aa4b2;
+      --text-mut: #667080;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-pri);
+      font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hair);
+      border-radius: 2px;
+    }
+    .panel-hdr {
+      background: #0d0f13;
+      border-bottom: 1px solid var(--border-hair);
+      padding: 5px 10px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-fn {
+      background: #14171d;
+      border: 1px solid var(--border-hair);
+      color: var(--text-sec);
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .btn-fn:hover {
+      border-color: var(--amber);
+      color: var(--text-pri);
+      background: var(--amber-dim);
+    }
+    .btn-fn.active {
+      background: var(--amber);
+      color: #0a0b0d;
+      border-color: var(--amber);
+      font-weight: 700;
+    }
+    .btn-chip {
+      background: #161920;
+      border: 1px solid var(--border-hair);
+      color: var(--text-sec);
+      padding: 2px 8px;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .btn-chip:hover { border-color: var(--border-hi); color: var(--text-pri); }
+    .btn-chip.active {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .term-input {
+      background: #07080a;
+      border: 1px solid var(--border-hi);
+      color: var(--amber);
+      padding: 3px 8px;
+      font-size: 12px;
+      border-radius: 2px;
+      outline: none;
+    }
+    .term-input:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(255, 140, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .badge-breach { background: rgba(255,59,48,0.18); color: #ff5b52; border: 1px solid rgba(255,59,48,0.45); }
+    .badge-watch  { background: rgba(245,197,24,0.15); color: #f5c518; border: 1px solid rgba(245,197,24,0.4); }
+    .badge-ok     { background: rgba(0,210,106,0.14); color: #00d26a; border: 1px solid rgba(0,210,106,0.38); }
+    .badge-tail   { background: rgba(192,132,252,0.16); color: #d8b4fe; border: 1px solid rgba(192,132,252,0.42); }
+    .badge-amber  { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(255,140,0,0.4); }
+
+    table.t-table { width: 100%; border-collapse: collapse; }
+    table.t-table th {
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-mut);
+      border-bottom: 1px solid var(--border-hi);
+      background: #0d0f13;
+      white-space: nowrap;
+    }
+    table.t-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #1b1e25;
+      vertical-align: top;
+    }
+    table.t-table tbody tr:hover { background: var(--bg-panel-alt); }
+    .scroll-x { overflow-x: auto; }
+    .chart-box { position: relative; width: 100%; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-track {
+      display: inline-flex;
+      gap: 24px;
+      animation: marquee 42s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0b0d; }
+    ::-webkit-scrollbar-thumb { background: #2d323c; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+
+    input[type="range"] {
+      accent-color: #ff8c00;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP COMMAND BAR -->
+  <header class="sticky top-0 z-40 bg-[#07080a] border-b border-[#242830]">
+    <div class="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 bg-[#ff8c00] text-[#0a0b0d] font-bold tracking-wider text-[11px] rounded-[2px]">MACRO-2027</span>
+        <form id="cmdForm" class="flex items-center gap-1">
+          <span class="text-[#ff8c00] font-bold text-[11px]">&gt;</span>
+          <input id="cmdInput" type="text" class="term-input w-36 sm:w-48 uppercase" placeholder="CMD (TOP/TRIG/MAT)..." autocomplete="off" />
+          <button type="submit" class="px-2 py-0.5 bg-[#242830] hover:bg-[#ff8c00] hover:text-[#0a0b0d] text-[#ff8c00] font-bold text-[10px] rounded-[2px] border border-[#3a404c]">GO</button>
+        </form>
+        <span id="statusPill" class="badge badge-amber hidden md:inline-block">VERIFIED: DEC 31, 2026</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-[11px] tabular-nums">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#ff3b30] inline-block"></span>
+          <span class="text-[#9aa4b2]">BREACHES:</span>
+          <span id="hdrBreachCount" class="font-bold text-[#ff5b52]">--</span>
+        </span>
+        <span class="flex items-center gap-1.5 hidden sm:flex">
+          <span class="w-2 h-2 rounded-full bg-[#f5c518] inline-block"></span>
+          <span class="text-[#9aa4b2]">WATCH:</span>
+          <span id="hdrWatchCount" class="font-bold text-[#f5c518]">--</span>
+        </span>
+        <span id="clockDisplay" class="text-[#38bdf8] font-bold hidden sm:inline"></span>
+      </div>
+    </div>
+
+    <!-- TICKER STRIP -->
+    <div class="border-t border-[#1c2028] bg-[#0b0d11] py-1 px-2 ticker-wrap text-[11px] tabular-nums">
+      <div id="tickerTrack" class="ticker-track"></div>
+    </div>
+
+    <!-- FUNCTION KEYS NAV -->
+    <nav class="border-t border-[#242830] bg-[#0d0f13] px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto">
+      <button data-tab="top" class="btn-fn active"><span class="text-[#ff8c00] group-active:text-black mr-1 font-bold">F1</span>TOP</button>
+      <button data-tab="trig" class="btn-fn"><span class="mr-1 opacity-75">F2</span>TRIG</button>
+      <button data-tab="mat" class="btn-fn"><span class="mr-1 opacity-75">F3</span>MAT</button>
+      <button data-tab="cred" class="btn-fn"><span class="mr-1 opacity-75">F4</span>CRED</button>
+      <button data-tab="curv" class="btn-fn"><span class="mr-1 opacity-75">F5</span>CURV</button>
+      <button data-tab="risk" class="btn-fn"><span class="mr-1 opacity-75">F6</span>RISK</button>
+      <button data-tab="cal" class="btn-fn"><span class="mr-1 opacity-75">F7</span>CAL</button>
+      <button data-tab="data" class="btn-fn"><span class="mr-1 opacity-75">F8</span>DATA</button>
+      <div class="ml-auto flex items-center gap-2 pl-3 text-[10px] text-[#667080] whitespace-nowrap">
+        <span>5 REPORTS: IMF · GS · BII · SSGA · JPM</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 p-2.5 sm:p-3 max-w-[1600px] w-full mx-auto space-y-3">
+
+    <!-- ==================== F1: TOP OVERVIEW ==================== -->
+    <section id="tab-top" class="tab-panel space-y-3">
+      <!-- KPI GRID -->
+      <div id="topKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2"></div>
+
+      <!-- TWO-COLUMN BODY -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- LEFT: ACTIVE BREACHES & DELTA -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="panel">
+            <div class="panel-hdr">
+              <span>// ACTIVE TRIGGER BREACHES &amp; WATCHLIST</span>
+              <button onclick="switchTab('trig')" class="text-[#38bdf8] hover:underline text-[10px]">OPEN F2 TRIG &gt;</button>
+            </div>
+            <div class="scroll-x">
+              <table class="t-table tabular-nums">
+                <thead>
+                  <tr>
+                    <th>Signal</th>
+                    <th>Live</th>
+                    <th>Threshold</th>
+                    <th>Status</th>
+                    <th>Playbook Bias</th>
+                  </tr>
+                </thead>
+                <tbody id="topBreachBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-hdr">
+              <span>// DELTA BRIEFING — VERIFIED DEC 30–31, 2026 SCAN</span>
+              <span class="text-[#9aa4b2]">SOURCE-GROUNDED</span>
+            </div>
+            <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+              <div class="border border-[#1f232b] bg-[#0d0f13] p-2.5">
+                <div class="text-[#ff5b52] font-bold mb-1">1. FOMC HAWKISH REPRICING</div>
+                <p class="text-[#c5cdd8]">Dec 2026 minutes (Dec 30): almost all policymakers see more hikes needed, split 2–3 hikes in 2027. CME FedWatch puts <span class="text-[#ff8c00] font-bold">85% odds on Jan 2027 hike</span>, 64% on Mar 2027. US 10Y hit <span class="text-[#38bdf8] font-bold">5.09%</span> (+91.5 bps YoY).</p>
+              </div>
+              <div class="border border-[#1f232b] bg-[#0d0f13] p-2.5">
+                <div class="text-[#f5c518] font-bold mb-1">2. HORMUZ &amp; EU GAS SQUEEZE</div>
+                <p class="text-[#c5cdd8]">Two tankers caught fire in Hormuz (Dec 29–30); vessel hit near Saudi Jazan refinery. Brent <span class="text-[#00d26a] font-bold">$87.02–$87.65</span> (+3.2–3.9%). EU TTF gas <span class="text-[#ff5b52] font-bold">EUR 64.72–64.91/MWh</span> (+130.2% YoY); storage 54.8% vs 73% avg ahead of Jan 1 LNG ban.</p>
+              </div>
+              <div class="border border-[#1f232b] bg-[#0d0f13] p-2.5">
+                <div class="text-[#ff8c00] font-bold mb-1">3. AI CREDIT CANARY RELIEF</div>
+                <p class="text-[#c5cdd8]">CoreWeave 5-day median bond spread eased to <span class="text-[#f5c518] font-bold">928 bps</span> (from &gt;1,200 bps) after $3bn equity + $4.35bn Meta-backed IG loan. Mid-Dec 5Y CDS was 1,294 bps (~66% default odds). Oracle spread <span class="text-[#f5c518] font-bold">368 bps</span> (BBB-).</p>
+              </div>
+              <div class="border border-[#1f232b] bg-[#0d0f13] p-2.5">
+                <div class="text-[#38bdf8] font-bold mb-1">4. SOVEREIGN &amp; FX STRAIN</div>
+                <p class="text-[#c5cdd8]">France 10Y OAT <span class="text-[#ff5b52] font-bold">4.75%</span>, OAT–Bund spread <span class="text-[#f5c518] font-bold">145 bps</span> (52w 49.46–176.02). Japan 10Y JGB <span class="text-[#ff8c00] font-bold">2.785%</span> (highest year-end since 1995), USD/JPY <span class="text-[#ff5b52] font-bold">162.28</span>. Gold slid to <span class="text-[#ff5b52] font-bold">$3,555–$3,569</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: YIELD CURVE + SNAPSHOT INFO -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="panel">
+            <div class="panel-hdr">
+              <span>// US TREASURY CURVE (DEC 30, 2026)</span>
+              <span class="text-[#38bdf8]">NOMINAL vs TIPS</span>
+            </div>
+            <div class="p-3">
+              <div class="chart-box h-56"><canvas id="topCurveChart"></canvas></div>
+              <div class="mt-2 grid grid-cols-4 gap-1.5 text-[10px] text-center tabular-nums">
+                <div class="bg-[#0d0f13] border border-[#1f232b] p-1.5">
+                  <div class="text-[#667080]">2s10s</div>
+                  <div class="text-[#00d26a] font-bold">+23 bps</div>
+                </div>
+                <div class="bg-[#0d0f13] border border-[#1f232b] p-1.5">
+                  <div class="text-[#667080]">10Y REAL</div>
+                  <div class="text-[#38bdf8] font-bold">2.89%</div>
+                </div>
+                <div class="bg-[#0d0f13] border border-[#1f232b] p-1.5">
+                  <div class="text-[#667080]">10Y BEI</div>
+                  <div class="text-[#f5c518] font-bold">2.20%</div>
+                </div>
+                <div class="bg-[#0d0f13] border border-[#1f232b] p-1.5">
+                  <div class="text-[#667080]">US SPR</div>
+                  <div class="text-[#ff5b52] font-bold">255.7 mb</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-hdr">
+              <span>// CANADA &amp; NORTH AMERICA LENS</span>
+              <span class="text-[#00d26a]">LIVE SNAPSHOT</span>
+            </div>
+            <div class="p-3 grid grid-cols-2 gap-2 text-[11px] tabular-nums">
+              <div class="bg-[#0d0f13] border border-[#1f232b] p-2">
+                <div class="text-[#667080] text-[10px]">USD/CAD (CAD/USD)</div>
+                <div class="text-[15px] font-bold text-[#ff8c00]">1.4415 <span class="text-[11px] text-[#9aa4b2]">(0.6936)</span></div>
+                <div class="text-[10px] text-[#9aa4b2]">Weak CAD buffers energy exports</div>
+              </div>
+              <div class="bg-[#0d0f13] border border-[#1f232b] p-2">
+                <div class="text-[#667080] text-[10px]">CANADA 10Y YIELD</div>
+                <div class="text-[15px] font-bold text-[#38bdf8]">3.74%</div>
+                <div class="text-[10px] text-[#9aa4b2]">−135 bps vs US 10Y (5.09%)</div>
+              </div>
+              <div class="bg-[#0d0f13] border border-[#1f232b] p-2 col-span-2">
+                <div class="text-[#667080] text-[10px] mb-1">2027 GDP FORECASTS (IMF / GS)</div>
+                <div class="flex items-center justify-between text-[#e8ecf1]">
+                  <span>IMF Oct '26: <strong class="text-[#00d26a]">1.1% (2026) / 1.7% (2027)</strong></span>
+                  <span>GS Nov 12: <strong class="text-[#00d26a]">0.9% (2026) / 1.8% (2027)</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F2: TRIGGER MATRIX ==================== -->
+    <section id="tab-trig" class="tab-panel hidden space-y-3">
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// AUTOMATED TRIGGER EVALUATOR — EDITABLE LIVE INPUTS</span>
+          <div class="flex items-center gap-2">
+            <button onclick="resetBaseline()" class="btn-chip">RESET DEC 31 BASELINE</button>
+            <button onclick="switchTab('data')" class="btn-chip active">IMPORT / EXPORT JSON</button>
+          </div>
+        </div>
+        <div class="px-3 py-2 border-b border-[#1c2028] text-[11px] text-[#9aa4b2] flex flex-wrap items-center justify-between gap-2">
+          <span>Edit any <strong class="text-[#ff8c00]">Live Value</strong> inline to test trigger breaches across all 5 institutional reports. Changes save locally and update the top-bar counters immediately.</span>
+          <div class="flex gap-1.5">
+            <button class="btn-chip trig-filter active" data-tfilter="ALL">ALL</button>
+            <button class="btn-chip trig-filter" data-tfilter="BREACH">BREACH</button>
+            <button class="btn-chip trig-filter" data-tfilter="WATCH">WATCH</button>
+            <button class="btn-chip trig-filter" data-tfilter="OK">OK</button>
+            <button class="btn-chip trig-filter" data-tfilter="TAIL">TAIL</button>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table class="t-table tabular-nums">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Indicator / Trigger</th>
+                <th>Live Value (Edit)</th>
+                <th>Rule / Threshold</th>
+                <th>Status</th>
+                <th>Source Thesis</th>
+                <th>Recommended Action / Watch</th>
+              </tr>
+            </thead>
+            <tbody id="trigTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F3: 5-INSTITUTION MATRIX ==================== -->
+    <section id="tab-mat" class="tab-panel hidden space-y-3">
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// 5-INSTITUTION REPORT MATRIX (VERBATIM PDF FIGURES)</span>
+          <div class="flex gap-1.5">
+            <button class="btn-chip mat-filter active" data-mview="ALL">ALL</button>
+            <button class="btn-chip mat-filter" data-mview="GDP">GDP</button>
+            <button class="btn-chip mat-filter" data-mview="ASSETS">ASSETS &amp; RATES</button>
+            <button class="btn-chip mat-filter" data-mview="CLASH">CLASH &amp; TAIL</button>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table class="t-table tabular-nums" id="matTable">
+            <thead>
+              <tr>
+                <th>Metric / Theme</th>
+                <th>IMF WEO<br><span class="text-[#667080]">Oct '26 (PPP)</span></th>
+                <th>Goldman Sachs<br><span class="text-[#667080]">Nov 12 '26 (MER)</span></th>
+                <th>BlackRock BII<br><span class="text-[#667080]">Dec '26</span></th>
+                <th>State Street IM<br><span class="text-[#667080]">Nov 30 '26</span></th>
+                <th>J.P. Morgan AM<br><span class="text-[#667080]">Nov 9 '26</span></th>
+              </tr>
+            </thead>
+            <tbody id="matTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="panel">
+          <div class="panel-hdr"><span>// CORE CONSENSUS TRADES</span><span class="badge badge-ok">ALIGNED</span></div>
+          <ul class="p-3 space-y-1.5 text-[11px] text-[#c5cdd8]">
+            <li><span class="text-[#00d26a] font-bold">▪</span> Short-duration UST (1–3Y) over long duration (BII: ~2.6% vs 0.35% yield/duration).</li>
+            <li><span class="text-[#00d26a] font-bold">▪</span> EM Equities &amp; EM Local Debt (GS MSCI EM 1,850; SSGA 8.7x fwd P/E; BII OW).</li>
+            <li><span class="text-[#00d26a] font-bold">▪</span> Grid/power &amp; energy bottleneck beneficiaries (JPM: $276bn US utility capex, EU grid EUR 47bn).</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr"><span>// INSTITUTIONAL CLASHES</span><span class="badge badge-watch">DEBATE</span></div>
+          <ul class="p-3 space-y-1.5 text-[11px] text-[#c5cdd8]">
+            <li><span class="text-[#f5c518] font-bold">▪</span> <strong>Europe Bonds:</strong> BII UW FR+IT (term premium +70 bps YTD) vs JPM contrarian Buy Bunds/Periphery.</li>
+            <li><span class="text-[#f5c518] font-bold">▪</span> <strong>Europe Equities:</strong> JPM bullish (42% AI super adopters, EUR 3tn excess savings) vs SSGA (EU 5% AI compute).</li>
+            <li><span class="text-[#f5c518] font-bold">▪</span> <strong>Gold Floor:</strong> GS $4,650 / SSGA $4,000 floor vs live Dec 30 drop to $3,555–$3,569 on FOMC hike repricing.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr"><span>// ASYMMETRIC TAIL HEDGES</span><span class="badge badge-tail">CONVEXITY</span></div>
+          <ul class="p-3 space-y-1.5 text-[11px] text-[#c5cdd8]">
+            <li><span class="text-[#d8b4fe] font-bold">▪</span> <strong>Hormuz Oil Tail:</strong> IMF $130 / GS $132 / JPM &gt;$150/bbl (US SPR down to 255.7 mb).</li>
+            <li><span class="text-[#d8b4fe] font-bold">▪</span> <strong>AI Shock Hedge:</strong> SSGA DeepSeek test — Semis −32.31%, Global Eq −14.15%, Global Agg Bonds +2.59%.</li>
+            <li><span class="text-[#d8b4fe] font-bold">▪</span> <strong>Refinancing Cliff:</strong> Russell 2000 has 33% floating-rate debt vs 8% S&amp;P 500; PE &gt;55% held &gt;5 yrs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F4: AI CREDIT CANARIES ==================== -->
+    <section id="tab-cred" class="tab-panel hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-7 panel">
+          <div class="panel-hdr">
+            <span>// AI &amp; HYPERSCALER BOND SPREADS (BPS, DEC 19–30, 2026)</span>
+            <span class="badge badge-breach">CANARY ACTIVE</span>
+          </div>
+          <div class="p-3">
+            <div class="chart-box h-64"><canvas id="credSpreadChart"></canvas></div>
+            <p class="mt-2 text-[10px] text-[#9aa4b2]">CoreWeave 5-day median bond spread retreated to <strong class="text-[#f5c518]">928 bps</strong> from &gt;1,200 bps peak after $3bn equity/warrant + $4.35bn Meta-backed IG loan. Oracle eased to <strong class="text-[#f5c518]">368 bps</strong> from &gt;400 bps (S&amp;P BBB-). Sources: American Compute, MENAFN (Dec 30, 2026).</p>
+          </div>
+        </div>
+        <div class="lg:col-span-5 panel">
+          <div class="panel-hdr">
+            <span>// 5 HYPERSCALERS BOND ISSUANCE ($BN)</span>
+            <span class="text-[#ff8c00]">+166% YoY</span>
+          </div>
+          <div class="p-3">
+            <div class="chart-box h-64"><canvas id="credIssueChart"></canvas></div>
+            <p class="mt-2 text-[10px] text-[#9aa4b2]">2026 bond issuance hit <strong class="text-[#ff5b52]">$288.6bn</strong> vs $108.4bn in 2025. JPM AM flags +$499bn 2027 capex revisions (&gt;$1tn/yr, <strong class="text-[#ff5b52]">negative FCF through 2028</strong>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 tabular-nums">
+        <div class="panel p-3">
+          <div class="text-[10px] text-[#667080]">COREWEAVE 5Y CDS (MID-DEC)</div>
+          <div class="text-[20px] font-bold text-[#ff5b52]">1,294 bps</div>
+          <div class="text-[10px] text-[#9aa4b2]">Implies ~66% 5Y default odds</div>
+        </div>
+        <div class="panel p-3">
+          <div class="text-[10px] text-[#667080]">ORACLE 5Y CDS (MID-DEC)</div>
+          <div class="text-[20px] font-bold text-[#f5c518]">376 bps</div>
+          <div class="text-[10px] text-[#9aa4b2]">Rating: S&amp;P BBB− (fallen angel watch)</div>
+        </div>
+        <div class="panel p-3">
+          <div class="text-[10px] text-[#667080]">GOLDMAN AI CAPEX</div>
+          <div class="text-[20px] font-bold text-[#ff8c00]">$1.1T → $1.8T</div>
+          <div class="text-[10px] text-[#9aa4b2]">Peak YoY in 1H27; $687bn debt YTD</div>
+        </div>
+        <div class="panel p-3">
+          <div class="text-[10px] text-[#667080]">BII 2025–30 CAPEX</div>
+          <div class="text-[20px] font-bold text-[#38bdf8]">$2T → ~$6T</div>
+          <div class="text-[10px] text-[#9aa4b2]">35 quadrillion tokens/mo; 26 adopters</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F5: RATES, CURVES & FX ==================== -->
+    <section id="tab-curv" class="tab-panel hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-6 panel">
+          <div class="panel-hdr">
+            <span>// FULL US TREASURY CURVE (4W TO 30Y, DEC 30, 2026)</span>
+            <span class="text-[#38bdf8]">TRADING ECONOMICS</span>
+          </div>
+          <div class="p-3">
+            <div class="chart-box h-72"><canvas id="fullCurveChart"></canvas></div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 panel">
+          <div class="panel-hdr">
+            <span>// GLOBAL 10Y SOVEREIGN YIELDS (%)</span>
+            <span class="text-[#ff8c00]">DEC 30, 2026</span>
+          </div>
+          <div class="p-3">
+            <div class="chart-box h-72"><canvas id="global10yChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-7 panel">
+          <div class="panel-hdr"><span>// G10 &amp; EM FX MONITOR (DEC 30, 2026)</span><span class="text-[#9aa4b2]">DXY: 107.01</span></div>
+          <div class="scroll-x">
+            <table class="t-table tabular-nums">
+              <thead><tr><th>Pair</th><th>Rate</th><th>Context / Key Level</th><th>Bias</th></tr></thead>
+              <tbody id="fxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lg:col-span-5 panel">
+          <div class="panel-hdr"><span>// SOVEREIGN STRESS &amp; TERM PREMIUM</span><span class="badge badge-watch">WATCH</span></div>
+          <div class="p-3 space-y-2.5 text-[11px] tabular-nums">
+            <div class="bg-[#0d0f13] border border-[#1f232b] p-2.5 flex justify-between items-center">
+              <div>
+                <div class="text-[#e8ecf1] font-bold">France OAT–Bund 10Y Spread</div>
+                <div class="text-[10px] text-[#9aa4b2]">Day: 140.91–146.8 · 52w: 49.46–176.02</div>
+              </div>
+              <div class="text-[18px] font-bold text-[#f5c518]">145 bps</div>
+            </div>
+            <div class="bg-[#0d0f13] border border-[#1f232b] p-2.5">
+              <div class="text-[#ff8c00] font-bold mb-1">Term Premium Shift YTD 2026 (BlackRock BII)</div>
+              <div class="flex justify-between text-[#c5cdd8]">
+                <span>Japan JGB: <strong class="text-[#ff5b52]">~+72 bps</strong></span>
+                <span>France OAT: <strong class="text-[#ff5b52]">+70 bps</strong></span>
+                <span>US UST: <strong class="text-[#00d26a]">−12 bps</strong></span>
+              </div>
+            </div>
+            <div class="bg-[#0d0f13] border border-[#1f232b] p-2.5">
+              <div class="text-[#38bdf8] font-bold mb-1">Japan Year-End Milestone</div>
+              <p class="text-[#c5cdd8]">JGB 10Y closed at <strong>2.785%</strong> (highest year-end since 1995, +71 bps YoY). 2Y: 1.91%, 30Y: 4.095%. Goldman terminal BoJ target: 2.0%.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F6: GRAY-SWAN & STRESS TESTER ==================== -->
+    <section id="tab-risk" class="tab-panel hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-5 panel">
+          <div class="panel-hdr">
+            <span>// SCENARIO STRESS TESTER (ILLUSTRATIVE MODEL)</span>
+            <span class="badge badge-amber">INTERACTIVE</span>
+          </div>
+          <div class="p-3 space-y-3 text-[11px]">
+            <div class="flex flex-wrap gap-1.5">
+              <button class="btn-chip scen-btn active" data-scen="base">BASE DEC 31</button>
+              <button class="btn-chip scen-btn" data-scen="hormuz">HORMUZ $140</button>
+              <button class="btn-chip scen-btn" data-scen="deepseek">AI SHOCK</button>
+              <button class="btn-chip scen-btn" data-scen="oat">OAT CRISIS</button>
+              <button class="btn-chip scen-btn" data-scen="elnino">EL NIÑO+CYBER</button>
+            </div>
+            <div class="space-y-2.5 tabular-nums">
+              <div>
+                <div class="flex justify-between"><span>Brent Oil ($/bbl)</span><span id="slOilVal" class="text-[#ff8c00] font-bold">$87</span></div>
+                <input id="slOil" type="range" min="60" max="160" value="87" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>US 10Y Yield (%)</span><span id="sl10yVal" class="text-[#38bdf8] font-bold">5.09%</span></div>
+                <input id="sl10y" type="range" min="3.5" max="6.5" step="0.05" value="5.09" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>OAT–Bund Spread (bps)</span><span id="slOatVal" class="text-[#f5c518] font-bold">145 bps</span></div>
+                <input id="slOat" type="range" min="50" max="240" value="145" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>AI / Semis Shock (%)</span><span id="slAiVal" class="text-[#ff5b52] font-bold">0%</span></div>
+                <input id="slAi" type="range" min="-40" max="20" value="0" class="w-full" />
+              </div>
+            </div>
+            <p class="text-[10px] text-[#667080]">Illustrative sensitivity model anchored to Dec 31, 2026 baseline &amp; SSGA DeepSeek / IMF / GS / JPM tail ranges.</p>
+          </div>
+        </div>
+        <div class="lg:col-span-7 panel">
+          <div class="panel-hdr">
+            <span>// ESTIMATED SLEEVE IMPACT (%) VS BASELINE</span>
+            <span id="scenTotal" class="font-bold text-[#00d26a]">NET: 0.0%</span>
+          </div>
+          <div class="p-3">
+            <div class="chart-box h-64"><canvas id="stressChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="panel">
+          <div class="panel-hdr"><span>// EL NIÑO PEAK WATCH</span><span class="badge badge-breach">83% ≥+2.5°C</span></div>
+          <div class="p-3 text-[11px] text-[#c5cdd8] space-y-1.5">
+            <p><strong>Current reading:</strong> +2.1°C in Sep 2026; <strong>83% odds of ≥+2.5°C</strong> peaking Dec 2026–Feb 2027 (PreventionWeb).</p>
+            <p><strong>Bottlenecks:</strong> Panama Canal vessel cuts active since September 2026. Expect 6–12 month crop yield lag hitting oil palm, cocoa, sugar, and coffee.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr"><span>// AI-CYBER WAVE</span><span class="badge badge-watch">ESCALATING</span></div>
+          <div class="p-3 text-[11px] text-[#c5cdd8] space-y-1.5">
+            <p><strong>Dec 2026 wave:</strong> AI-driven attacks targeting governments; breaches touching US/UK defense &amp; nuclear sites (Xage Dec 29).</p>
+            <p><strong>Attribution &amp; capability:</strong> UK blamed Iran for July industrial-device campaign. BlackRock BII CyberGym success jumped <strong>4% → 85–90%</strong>.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr"><span>// UK OFGEM CAP &amp; EU ENERGY</span><span class="badge badge-breach">+26% JAN 1</span></div>
+          <div class="p-3 text-[11px] text-[#c5cdd8] space-y-1.5">
+            <p><strong>UK Ofgem Cap:</strong> Effective Jan 1–Mar 31, 2027, rises <strong>+26% to £2,166/yr</strong> (gas +33%, elec +19%, vs £1,723 prior).</p>
+            <p><strong>EU Storage:</strong> 54.8% full (Dec 27) vs 73% 5Y seasonal avg as Jan 1 Russian LNG long-term contract ban activates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F7: 2027 CATALYST CALENDAR ==================== -->
+    <section id="tab-cal" class="tab-panel hidden space-y-3">
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// 2027 MACRO &amp; GEOPOLITICAL CATALYST CALENDAR</span>
+          <div class="flex gap-1.5">
+            <button class="btn-chip cal-filter active" data-cfilter="ALL">ALL</button>
+            <button class="btn-chip cal-filter" data-cfilter="ENERGY">ENERGY</button>
+            <button class="btn-chip cal-filter" data-cfilter="RATES">RATES</button>
+            <button class="btn-chip cal-filter" data-cfilter="RISK">RISK</button>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table class="t-table">
+            <thead>
+              <tr><th>Window</th><th>Catalyst Event</th><th>Category</th><th>Impact</th><th>Key Watch / Baseline</th></tr>
+            </thead>
+            <tbody id="calTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F8: DATA, SYNC & RSS ==================== -->
+    <section id="tab-data" class="tab-panel hidden space-y-3">
+      <div class="panel border-[#ff8c00]/50">
+        <div class="panel-hdr"><span>// TRANSPARENCY NOTE — HOW DATA UPDATES WORK</span><span class="badge badge-amber">IMPORTANT</span></div>
+        <div class="p-3 text-[11px] text-[#c5cdd8] space-y-1.5">
+          <p>This standalone terminal is pre-loaded with <strong>verified Dec 30–31, 2026 market data</strong> and all 5 institutional reports. Because it runs purely in your browser without a paid backend server or Bloomberg/Reuters license, it does <strong>not</strong> stream live institutional ticks 24/7 by itself.</p>
+          <p>Use the tools below to keep it current in seconds: <strong>(1) Quick-Update Form</strong> or <strong>(2) JSON Snapshot Import/Export</strong> (paste updates from your daily scan or save backups), and <strong>(3) Optional Public RSS Headline Fetcher</strong> for macro news.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-6 panel">
+          <div class="panel-hdr"><span>// JSON SNAPSHOT EXPORT / IMPORT</span><span class="text-[#00d26a]">LOCAL STORAGE</span></div>
+          <div class="p-3 space-y-2.5 text-[11px]">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportJsonSnapshot()" class="btn-fn active">EXPORT SNAPSHOT (.JSON)</button>
+              <label class="btn-fn cursor-pointer">
+                IMPORT .JSON FILE
+                <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" onchange="handleJsonFile(event)" />
+              </label>
+              <button onclick="resetBaseline()" class="btn-fn">RESET BASELINE</button>
+            </div>
+            <textarea id="jsonPasteBox" rows="6" class="term-input w-full text-[11px] text-[#c5cdd8]" placeholder='Paste snapshot JSON here (e.g. {"timestamp":"2027-01-05","values":{"us10y":5.15,"brent":92.4,"ttf":68.1}})'></textarea>
+            <button onclick="applyPastedJson()" class="btn-chip active">APPLY PASTED JSON &amp; RE-EVALUATE TRIGGERS</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 panel">
+          <div class="panel-hdr">
+            <span>// OPTIONAL PUBLIC RSS HEADLINE POLLER</span>
+            <span id="rssStatusPill" class="badge badge-ok">READY (MANUAL)</span>
+          </div>
+          <div class="p-3 space-y-2.5 text-[11px]">
+            <div class="flex flex-wrap gap-2 items-center">
+              <input id="rssFeedUrl" type="text" class="term-input flex-1 min-w-[200px]" value="https://www.investing.com/rss/news_14.rss" />
+              <button onclick="fetchRssFeed()" class="btn-fn active">POLL RSS</button>
+            </div>
+            <p class="text-[10px] text-[#667080]">Uses public <code>api.rss2json.com</code> bridge from your browser. If blocked by network/rate-limits, it falls back cleanly without breaking the terminal.</p>
+            <div id="rssHeadlines" class="space-y-1.5 max-h-48 overflow-y-auto border border-[#1f232b] bg-[#0b0d11] p-2 text-[11px] text-[#9aa4b2]">
+              No live RSS polled yet. Click <strong>POLL RSS</strong> to fetch latest macro headlines.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hdr"><span>// VERIFIED PRIMARY SOURCES DIRECTORY (DEC 30–31, 2026)</span><span class="text-[#38bdf8]">CLICKABLE LINKS</span></div>
+        <div class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]" id="sourcesGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#1e222a] bg-[#07080a] px-3 py-1.5 text-[10px] text-[#667080] flex flex-wrap justify-between gap-2">
+    <span>MACRO-2027 TERMINAL // 5-REPORT QUANT EXECUTION MONITOR (IMF · GS · BII · SSGA · JPM)</span>
+    <span>PRESS <strong class="text-[#ff8c00]">F1–F8</strong> OR TYPE COMMAND + <strong class="text-[#ff8c00]">GO</strong></span>
+  </footer>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "macro_terminal_2027_v1";
+
+  // ===================== VERIFIED BASELINE DATA (DEC 30-31, 2026) =====================
+  const BASELINE_VALUES = {
+    us10y: 5.09,
+    oatBund: 145,
+    brent: 87.34,
+    wti: 79.13,
+    ttf: 64.82,
+    euStorage: 54.8,
+    gold: 3562,
+    sp500: 7331.44,
+    vix: 16.82,
+    usdjpy: 162.28,
+    usdcad: 1.4415,
+    jgb10y: 2.785,
+    coreweave: 928,
+    oracle: 368
+  };
+
+  const DEFAULT_TIMESTAMP = "DEC 31, 2026 (VERIFIED)";
+
+  const TRIGGER_DEFS = [
+    { id: "T01", key: "us10y", name: "US 10Y Treasury Yield", unit: "%", ruleText: "> 5.00% BREACH | > 4.75% WATCH", thesis: "BII / FOMC Minutes",
+      eval: v => v > 5.0 ? "BREACH" : v > 4.75 ? "WATCH" : "OK",
+      action: "Stay short-duration (1–3Y UST); fade long IG credit." },
+    { id: "T02", key: "oatBund", name: "France OAT–Bund 10Y Spread", unit: " bps", ruleText: "> 165 bps TAIL | > 140 bps WATCH", thesis: "BII vs JPM Clash",
+      eval: v => v > 165 ? "TAIL" : v >= 140 ? "WATCH" : "OK",
+      action: "Monitor French budget path; UW FR sovs unless >175 panic buy." },
+    { id: "T03", key: "brent", name: "Brent Crude Oil", unit: "$/bbl", ruleText: "> $120 TAIL | > $95 WATCH", thesis: "IMF / GS / JPM Hormuz",
+      eval: v => v >= 120 ? "TAIL" : v >= 95 ? "WATCH" : "OK",
+      action: "Hormuz tanker fires active; energy hedge stays on." },
+    { id: "T04", key: "ttf", name: "EU TTF Natural Gas", unit: " EUR", ruleText: "> EUR 60 BREACH | > EUR 45 WATCH", thesis: "GS / EU LNG Ban",
+      eval: v => v >= 60 ? "BREACH" : v >= 45 ? "WATCH" : "OK",
+      action: "Jan 1 Russian LNG ban + cold risk = upside squeeze." },
+    { id: "T05", key: "euStorage", name: "EU Gas Storage Fill", unit: "%", ruleText: "< 60% BREACH | < 68% WATCH", thesis: "EU Energy Monitor",
+      eval: v => v < 60 ? "BREACH" : v < 68 ? "WATCH" : "OK",
+      action: "54.8% vs 73% 5Y seasonal avg; watch Q1 refill cost." },
+    { id: "T06", key: "coreweave", name: "CoreWeave Bond Spread", unit: " bps", ruleText: "> 900 bps BREACH | > 700 WATCH", thesis: "AI Credit Canary",
+      eval: v => v >= 900 ? "BREACH" : v >= 700 ? "WATCH" : "OK",
+      action: "Eased from >1,200 after $7.35bn push; CDS still elevated." },
+    { id: "T07", key: "oracle", name: "Oracle Bond Spread", unit: " bps", ruleText: "> 350 bps BREACH | > 250 WATCH", thesis: "BBB- Fallen Angel",
+      eval: v => v >= 350 ? "BREACH" : v >= 250 ? "WATCH" : "OK",
+      action: "Hyperscaler debt wave ($288.6bn in '26); monitor IG/HY." },
+    { id: "T08", key: "gold", name: "Gold (XAU/USD)", unit: "$/oz", ruleText: "< $3,600 BREACH | < $3,800 WATCH", thesis: "GS $4,650 / SSGA $4k",
+      eval: v => v < 3600 ? "BREACH" : v < 3800 ? "WATCH" : "OK",
+      action: "Hawkish FOMC hit bullion; key support $3,506–$3,514." },
+    { id: "T09", key: "usdjpy", name: "USD/JPY", unit: "", ruleText: "> 160 BREACH | > 155 WATCH", thesis: "GS Target 150 / BoJ",
+      eval: v => v > 160 ? "BREACH" : v > 155 ? "WATCH" : "OK",
+      action: "Intervention watch; JGB 10Y hit 2.785% (highest since '95)." },
+    { id: "T10", key: "vix", name: "CBOE VIX Index", unit: "", ruleText: "> 25 TAIL | > 18 WATCH", thesis: "Equity Volatility",
+      eval: v => v >= 25 ? "TAIL" : v >= 18 ? "WATCH" : "OK",
+      action: "Year-end uptick (+8.17% to 16.82); keep cheap convex puts." },
+    { id: "T11", key: "usdcad", name: "USD/CAD", unit: "", ruleText: "> 1.45 WATCH | > 1.48 TAIL", thesis: "Canada Lens",
+      eval: v => v >= 1.48 ? "TAIL" : v >= 1.45 ? "WATCH" : "OK",
+      action: "CAD/USD 0.6936 buffers oil/resource revenues." }
+  ];
+
+  const MATRIX_ROWS = [
+    { cat: "GDP", m: "World GDP (26 / 27)", imf: "3.1% / 3.4%", gs: "2.7% / 2.8%", bii: "No single baseline", ssga: "3.0% (2027)", jpm: "Resilient / broadened" },
+    { cat: "GDP", m: "United States (26 / 27)", imf: "2.3% / 2.3%", gs: "2.3% / 2.4%", bii: "~2.0%", ssga: "Tech-led bifurcation", jpm: "AI capex +$499bn" },
+    { cat: "GDP", m: "Euro Area / France", imf: "1.1%/1.2% | FR 0.4%/0.7%", gs: "1.0%/0.9% | FR 0.2%/0.1%", bii: "Term premium +70 bps", ssga: "EU 5% AI compute", jpm: "Bullish Europe (42%)" },
+    { cat: "GDP", m: "Japan (26 / 27)", imf: "0.7% / 0.7%", gs: "0.9% / 1.0%", bii: "UW JGBs (+72 bps TP)", ssga: "ROE 10.4%, >¥14tn buybacks", jpm: "Normalization" },
+    { cat: "GDP", m: "Canada (26 / 27)", imf: "1.1% / 1.7%", gs: "0.9% / 1.8%", bii: "—", ssga: "—", jpm: "—" },
+    { cat: "GDP", m: "China / India", imf: "CN 4.5%/4.0% | IN 7.0%/7.0%", gs: "CN 4.6%/4.5%", bii: "EM OW", ssga: "CN 9M26 gold 1,286t", jpm: "Selective EM" },
+    { cat: "ASSETS", m: "US 10Y / Rates", imf: "4.6%", gs: "4.60% | Dec+Mar hikes", bii: ">5% | 1–3Y UST OW", ssga: "Global Agg hedge", jpm: "Buy Bunds/Periphery" },
+    { cat: "ASSETS", m: "Brent Oil / TTF Gas", imf: "$95.74 / $87.39", gs: "Brent $78 | TTF EUR 31", bii: "Supply shock risk", ssga: "Stagflation watch", jpm: "30% diesel offline" },
+    { cat: "ASSETS", m: "Gold & Copper", imf: "—", gs: "Gold $4,650 | Cu $15,600", bii: "Diversifier", ssga: "Gold $4,000 floor", jpm: "Real assets hedge" },
+    { cat: "ASSETS", m: "Equity Targets (12m)", imf: "—", gs: "SPX 8,700 | Topix 4,500", bii: "OW US + EM Eq", ssga: "EM 8.7x fwd P/E", jpm: "Median EU stock led" },
+    { cat: "CLASH", m: "AI Debt & Capex", imf: "Concentration risk", gs: "$1.1T→$1.8T ($687bn debt)", bii: "$2T→~$6T (2025–30)", ssga: "DeepSeek: Semis −32.3%", jpm: "Neg FCF thru 2028" },
+    { cat: "CLASH", m: "Key Tail Risk", imf: "Oil $130 (Hormuz)", gs: "Oil $132 | HY 320→410", bii: "CyberGym 4%→85–90%", ssga: "Debt $365T (31% govt)", jpm: "Oil >$150 (low SPR)" }
+  ];
+
+  const FX_ROWS = [
+    { pair: "DXY Index", rate: "107.01", note: "Hawkish FOMC Dec minutes bid", bias: "BULL USD" },
+    { pair: "EUR/USD", rate: "1.059", note: "ECB March hike odds ~60%; TTF squeeze", bias: "BEAR EUR" },
+    { pair: "GBP/USD", rate: "1.269", note: "UK Ofgem +26% Jan 1 cap headwind", bias: "NEUTRAL" },
+    { pair: "USD/JPY", rate: "162.28", note: "Dec 29 high 162.74; GS target 150", bias: "INTERVENTION" },
+    { pair: "USD/CAD", rate: "1.4415", note: "CAD/USD 0.6936; CA 10Y 3.74%", bias: "WATCH 1.45" },
+    { pair: "USD/CNY", rate: "6.665", note: "China 10Y 1.55%; gold retail bid", bias: "STABLE" },
+    { pair: "USD/KRW", rate: "1329.50", note: "GS Korea GDP 3.2%; semis beta", bias: "CYCLICAL" },
+    { pair: "USD/BRL", rate: "5.718", note: "Brazil 10Y 13.94%; high carry", bias: "HIGH YIELD" },
+    { pair: "USD/MXN", rate: "20.01", note: "Nearshoring & US rates sensitive", bias: "NEUTRAL" },
+    { pair: "AUD/USD", rate: "0.649", note: "AU 10Y 4.87%; copper/China link", bias: "NEUTRAL" }
+  ];
+
+  const CALENDAR_ROWS = [
+    { win: "JAN 1, 2027", ev: "EU Russian LNG Long-Term Contract Ban", cat: "ENERGY", imp: "HIGH", note: "Storage at 54.8% vs 73% 5Y avg; TTF EUR 64.82." },
+    { win: "JAN 1–MAR 31", ev: "UK Ofgem Energy Price Cap (+26%)", cat: "ENERGY", imp: "HIGH", note: "Rises to £2,166/yr (gas +33%, elec +19%)." },
+    { win: "JAN 2027", ev: "FOMC Rate Decision", cat: "RATES", imp: "HIGH", note: "CME FedWatch: 85% odds of rate hike." },
+    { win: "DEC '26–FEB '27", ev: "El Niño Peak Window", cat: "RISK", imp: "HIGH", note: "83% odds ≥+2.5°C; Panama Canal cuts active." },
+    { win: "MAR 2027", ev: "FOMC & ECB Rate Decisions", cat: "RATES", imp: "HIGH", note: "Fed 64% hike odds; ECB ~60% hike odds." },
+    { win: "MAR 2027", ev: "Hormuz Reopen Baseline (IMF est.)", cat: "ENERGY", imp: "TAIL", note: "Slippage risks $130–$150/bbl oil tail." },
+    { win: "1H 2027", ev: "Global AI Capex YoY Growth Peak (GS)", cat: "RISK", imp: "MED", note: "$1.1T → $1.8T path; watch CoreWeave/Oracle." },
+    { win: "2H 2027", ev: "El Niño 6–12m Crop Yield Lag", cat: "ENERGY", imp: "MED", note: "Oil palm, cocoa, sugar, coffee inflation lag." }
+  ];
+
+  const SOURCES = [
+    { title: "Trading Economics — US Yields", url: "https://tradingeconomics.com/united-states/government-bond-yield" },
+    { title: "Mitrade — FOMC Minutes & Gold", url: "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-below-3600-fomc-minutes" },
+    { title: "Trading Economics — France OAT", url: "https://tradingeconomics.com/france/government-bond-yield" },
+    { title: "Borsa Italiana — OAT–Bund Spread", url: "https://www.borsaitaliana.it/obbligazioni/spread/francia/oat-bund.en.htm" },
+    { title: "KLSE Screener — JGB Year-End", url: "https://www.klsescreener.com/v2/news/view/1846532/japan-bonds-trade-in-tight-range-as-yields-cap-annual-surge" },
+    { title: "Trading Economics — Brent Crude", url: "https://tradingeconomics.com/commodity/brent-crude-oil" },
+    { title: "Canadian Mining Report — Oil Dec 30", url: "https://www.canadianminingreport.com/blog/oil-prices-today-brent-falls-below-89-as-us-crude-inventories-jump-despite-new-hormuz-and-saudi-attacks" },
+    { title: "Trading Economics — EU TTF Gas", url: "https://tradingeconomics.com/commodity/eu-natural-gas" },
+    { title: "Fortune — Gold Price Dec 30, 2026", url: "https://fortune.com/article/current-price-of-gold-12-30-2026/" },
+    { title: "CEO Economy — NYSE Close Dec 30", url: "https://ceoeconomy.com/article/nyse-market-close-2026-12-30" },
+    { title: "American Compute — AI Spreads", url: "https://www.amcompute.com/insights/hyperscaler-credit-spreads" },
+    { title: "MENAFN — CoreWeave Dec 30", url: "https://menafn.com/1112183028/CRWV-Stock-Heads-For-December-Win-Coreweave-Credit-Spread-Sinks-Into-Year-End-After-73B-Liquidity-Push" },
+    { title: "Ofgem — Jan 2027 Energy Cap", url: "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027" },
+    { title: "PreventionWeb — El Niño 2026–27", url: "https://www.preventionweb.net/news/how-el-nino-affects-commodity-prices-buyers-guide-2026-event" },
+    { title: "Xage — Dec 2026 Cyber Roundup", url: "https://xage.com/blog/risk-roundup-top-cyber-attack-news-for-december-2026/" }
+  ];
+
+  // ===================== STATE =====================
+  let state = {
+    values: { ...BASELINE_VALUES },
+    timestamp: DEFAULT_TIMESTAMP,
+    trigFilter: "ALL",
+    matView: "ALL",
+    calFilter: "ALL"
+  };
+
+  let charts = {};
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.values) {
+          state.values = { ...BASELINE_VALUES, ...parsed.values };
+          if (parsed.timestamp) state.timestamp = parsed.timestamp;
+        }
+      }
+    } catch (e) { /* ignore storage restrictions */ }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        values: state.values,
+        timestamp: state.timestamp
+      }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function showToast(msg, type = "amber") {
+    const box = document.getElementById("toastBox");
+    const el = document.createElement("div");
+    const col = type === "ok" ? "border-[#00d26a] text-[#00d26a]" : type === "err" ? "border-[#ff3b30] text-[#ff5b52]" : "border-[#ff8c00] text-[#ff8c00]";
+    el.className = `bg-[#0d0f13] border ${col} px-3 py-2 text-[11px] font-bold shadow-lg rounded-[2px] pointer-events-auto`;
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => { el.remove(); }, 3200);
+  }
+
+  function badgeClass(status) {
+    if (status === "BREACH") return "badge-breach";
+    if (status === "WATCH") return "badge-watch";
+    if (status === "TAIL") return "badge-tail";
+    return "badge-ok";
+  }
+
+  function fmtVal(key, v) {
+    if (key === "us10y" || key === "jgb10y") return v.toFixed(2) + "%";
+    if (key === "brent" || key === "wti") return "$" + v.toFixed(2);
+    if (key === "ttf") return "EUR " + v.toFixed(2);
+    if (key === "euStorage") return v.toFixed(1) + "%";
+    if (key === "gold") return "$" + Math.round(v).toLocaleString();
+    if (key === "sp500") return v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (key === "usdcad") return v.toFixed(4);
+    if (key === "usdjpy" || key === "vix") return v.toFixed(2);
+    return Math.round(v) + " bps";
+  }
+
+  // ===================== RENDERERS =====================
+  function renderTicker() {
+    const v = state.values;
+    const items = [
+      { l: "US 10Y", val: v.us10y.toFixed(2) + "%", chg: "+91.5bp YoY", c: "text-[#ff5b52]" },
+      { l: "OAT–BUND", val: Math.round(v.oatBund) + " bps", chg: "52w 49–176", c: "text-[#f5c518]" },
+      { l: "BRENT", val: "$" + v.brent.toFixed(2), chg: "+3.2–3.9%", c: "text-[#00d26a]" },
+      { l: "WTI", val: "$" + v.wti.toFixed(2), chg: "SPR 255.7mb", c: "text-[#00d26a]" },
+      { l: "EU TTF", val: "€" + v.ttf.toFixed(2), chg: "+130.2% YoY", c: "text-[#ff5b52]" },
+      { l: "XAU/USD", val: "$" + Math.round(v.gold).toLocaleString(), chg: "−16.6% YTD", c: "text-[#ff5b52]" },
+      { l: "SPX", val: v.sp500.toLocaleString(undefined, { maximumFractionDigits: 2 }), chg: "−0.84%", c: "text-[#ff5b52]" },
+      { l: "VIX", val: v.vix.toFixed(2), chg: "+8.17%", c: "text-[#ff5b52]" },
+      { l: "USD/JPY", val: v.usdjpy.toFixed(2), chg: "JGB 2.785%", c: "text-[#f5c518]" },
+      { l: "USD/CAD", val: v.usdcad.toFixed(4), chg: "CAD/USD 0.6936", c: "text-[#38bdf8]" },
+      { l: "CRWV SPRD", val: Math.round(v.coreweave) + "bp", chg: "CDS 1294bp", c: "text-[#f5c518]" },
+      { l: "ORCL SPRD", val: Math.round(v.oracle) + "bp", chg: "BBB−", c: "text-[#f5c518]" }
+    ];
+    const html = items.map(i => `<span class="inline-flex items-center gap-1.5"><span class="text-[#ff8c00] font-bold">${i.l}</span><span class="text-[#e8ecf1]">${i.val}</span><span class="${i.c} text-[10px]">${i.chg}</span></span>`).join('<span class="text-[#2c313c]">|</span>');
+    document.getElementById("tickerTrack").innerHTML = html + '<span class="text-[#2c313c]">|</span>' + html;
+  }
+
+  function renderTopKpis() {
+    const v = state.values;
+    const cards = [
+      { l: "US 10Y YIELD", val: v.us10y.toFixed(2) + "%", sub: "FRED DGS10 5.04%", c: "text-[#38bdf8]" },
+      { l: "OAT–BUND 10Y", val: Math.round(v.oatBund) + " bps", sub: "FR 10Y 4.75%", c: "text-[#f5c518]" },
+      { l: "BRENT CRUDE", val: "$" + v.brent.toFixed(2), sub: "WTI $" + v.wti.toFixed(2), c: "text-[#00d26a]" },
+      { l: "EU TTF GAS", val: "€" + v.ttf.toFixed(2), sub: "Stor: " + v.euStorage.toFixed(1) + "%", c: "text-[#ff5b52]" },
+      { l: "GOLD (XAU/USD)", val: "$" + Math.round(v.gold).toLocaleString(), sub: "Sup $3,506–$3,514", c: "text-[#ff5b52]" },
+      { l: "S&P 500", val: v.sp500.toLocaleString(undefined, { maximumFractionDigits: 0 }), sub: "VIX " + v.vix.toFixed(2) + " (+8.17%)", c: "text-[#e8ecf1]" }
+    ];
+    document.getElementById("topKpiGrid").innerHTML = cards.map(c => `
+      <div class="panel p-2.5 tabular-nums">
+        <div class="text-[10px] text-[#667080] tracking-wider">${c.l}</div>
+        <div class="text-[19px] font-bold ${c.c} mt-0.5">${c.val}</div>
+        <div class="text-[10px] text-[#9aa4b2] mt-0.5">${c.sub}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderTriggers() {
+    let breachCount = 0, watchCount = 0;
+    const rowsAll = TRIGGER_DEFS.map(t => {
+      const val = Number(state.values[t.key]);
+      const st = t.eval(val);
+      if (st === "BREACH" || st === "TAIL") breachCount++;
+      if (st === "WATCH") watchCount++;
+      return { ...t, val, st };
+    });
+
+    document.getElementById("hdrBreachCount").textContent = breachCount;
+    document.getElementById("hdrWatchCount").textContent = watchCount;
+    document.getElementById("statusPill").textContent = state.timestamp;
+
+    // Top summary (only non-OK)
+    const active = rowsAll.filter(r => r.st !== "OK").slice(0, 7);
+    document.getElementById("topBreachBody").innerHTML = active.length
+      ? active.map(r => `
+        <tr>
+          <td class="font-bold text-[#e8ecf1]">${r.name}</td>
+          <td class="text-[#ff8c00] font-bold">${fmtVal(r.key, r.val)}</td>
+          <td class="text-[#9aa4b2] text-[10px]">${r.ruleText}</td>
+          <td><span class="badge ${badgeClass(r.st)}">${r.st}</span></td>
+          <td class="text-[#c5cdd8] text-[11px]">${r.action}</td>
+        </tr>`).join("")
+      : `<tr><td colspan="5" class="text-[#00d26a] py-4 text-center">ALL TRIGGERS IN NORMAL ZONE</td></tr>`;
+
+    // Full Trigger Table
+    const filtered = state.trigFilter === "ALL" ? rowsAll : rowsAll.filter(r => r.st === state.trigFilter);
+    document.getElementById("trigTableBody").innerHTML = filtered.map(r => `
+      <tr>
+        <td class="text-[#667080]">${r.id}</td>
+        <td class="font-bold text-[#e8ecf1]">${r.name}</td>
+        <td>
+          <input type="number" step="any" value="${r.val}" data-key="${r.key}"
+            class="term-input w-24 text-right trig-edit" />
+          <span class="text-[#667080] text-[10px] ml-1">${r.unit}</span>
+        </td>
+        <td class="text-[#9aa4b2] text-[11px]">${r.ruleText}</td>
+        <td><span class="badge ${badgeClass(r.st)}">${r.st}</span></td>
+        <td class="text-[#38bdf8] text-[11px]">${r.thesis}</td>
+        <td class="text-[#c5cdd8] text-[11px]">${r.action}</td>
+      </tr>
+    `).join("");
+
+    document.querySelectorAll(".trig-edit").forEach(inp => {
+      inp.addEventListener("change", (e) => {
+        const k = e.target.dataset.key;
+        const nv = parseFloat(e.target.value);
+        if (!Number.isNaN(nv)) {
+          state.values[k] = nv;
+          state.timestamp = "CUSTOM EDITED (" + new Date().toLocaleDateString() + ")";
+          saveState();
+          refreshAll();
+          showToast(`UPDATED ${k.toUpperCase()} → ${nv}`);
+        }
+      });
+    });
+  }
+
+  function renderMatrix() {
+    const rows = state.matView === "ALL" ? MATRIX_ROWS : MATRIX_ROWS.filter(r => r.cat === state.matView);
+    document.getElementById("matTableBody").innerHTML = rows.map(r => `
+      <tr>
+        <td class="font-bold text-[#ff8c00] whitespace-nowrap">${r.m}</td>
+        <td class="text-[#e8ecf1]">${r.imf}</td>
+        <td class="text-[#e8ecf1]">${r.gs}</td>
+        <td class="text-[#e8ecf1]">${r.bii}</td>
+        <td class="text-[#e8ecf1]">${r.ssga}</td>
+        <td class="text-[#e8ecf1]">${r.jpm}</td>
+      </tr>
+    `).join("");
+  }
+
+  function renderFx() {
+    document.getElementById("fxTableBody").innerHTML = FX_ROWS.map(r => `
+      <tr>
+        <td class="font-bold text-[#ff8c00]">${r.pair}</td>
+        <td class="font-bold text-[#e8ecf1]">${r.rate}</td>
+        <td class="text-[#9aa4b2]">${r.note}</td>
+        <td><span class="badge ${r.bias.includes('INTERV') ? 'badge-breach' : r.bias.includes('WATCH') ? 'badge-watch' : 'badge-amber'}">${r.bias}</span></td>
+      </tr>
+    `).join("");
+  }
+
+  function renderCalendar() {
+    const rows = state.calFilter === "ALL" ? CALENDAR_ROWS : CALENDAR_ROWS.filter(r => r.cat === state.calFilter);
+    document.getElementById("calTableBody").innerHTML = rows.map(r => `
+      <tr>
+        <td class="font-bold text-[#38bdf8] whitespace-nowrap">${r.win}</td>
+        <td class="font-bold text-[#e8ecf1]">${r.ev}</td>
+        <td><span class="badge badge-amber">${r.cat}</span></td>
+        <td><span class="badge ${r.imp === 'HIGH' ? 'badge-breach' : r.imp === 'TAIL' ? 'badge-tail' : 'badge-watch'}">${r.imp}</span></td>
+        <td class="text-[#9aa4b2]">${r.note}</td>
+      </tr>
+    `).join("");
+  }
+
+  function renderSources() {
+    document.getElementById("sourcesGrid").innerHTML = SOURCES.map(s => `
+      <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+         class="block bg-[#0d0f13] border border-[#1f232b] hover:border-[#ff8c00] p-2 text-[#38bdf8] hover:text-[#ff8c00] transition-colors truncate">
+        ↗ ${s.title}
+      </a>
+    `).join("");
+  }
+
+  // ===================== CHARTS =====================
+  function destroyChart(id) {
+    if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+  }
+
+  function chartCommonOpts(yTitle = "") {
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 250 },
+      plugins: {
+        legend: { labels: { color: "#9aa4b2", font: { family: "monospace", size: 10 }, boxWidth: 10 } },
+        tooltip: { backgroundColor: "#0a0b0d", borderColor: "#ff8c00", borderWidth: 1, titleColor: "#ff8c00", bodyColor: "#e8ecf1" }
+      },
+      scales: {
+        x: { ticks: { color: "#9aa4b2", font: { family: "monospace", size: 10 } }, grid: { color: "#1c2028" } },
+        y: {
+          ticks: { color: "#9aa4b2", font: { family: "monospace", size: 10 } },
+          grid: { color: "#1c2028" },
+          title: yTitle ? { display: true, text: yTitle, color: "#667080", font: { family: "monospace", size: 10 } } : undefined
+        }
+      }
+    };
+  }
+
+  function renderTopCurveChart() {
+    destroyChart("topCurve");
+    const ctx = document.getElementById("topCurveChart");
+    if (!ctx) return;
+    charts.topCurve = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["4W", "3M", "6M", "1Y", "2Y", "5Y", "7Y", "10Y", "20Y", "30Y"],
+        datasets: [
+          {
+            label: "Nominal UST (%)",
+            data: [4.18, 4.43, 4.66, 4.73, 4.86, 4.90, 4.98, state.values.us10y, 5.52, 5.49],
+            borderColor: "#ff8c00",
+            backgroundColor: "rgba(255,140,0,0.12)",
+            tension: 0.25,
+            fill: true,
+            pointRadius: 3
+          },
+          {
+            label: "TIPS Real (%)",
+            data: [null, null, null, null, null, 2.74, null, 2.89, null, 3.35],
+            borderColor: "#38bdf8",
+            borderDash: [4, 4],
+            spanGaps: true,
+            tension: 0.2,
+            pointRadius: 4
+          }
+        ]
+      },
+      options: chartCommonOpts("%")
+    });
+  }
+
+  function renderCredCharts() {
+    destroyChart("credSpread");
+    const c1 = document.getElementById("credSpreadChart");
+    if (c1) {
+      charts.credSpread = new Chart(c1, {
+        type: "bar",
+        data: {
+          labels: ["CoreWeave", "Oracle (BBB-)", "Meta", "Alphabet", "Amazon", "Microsoft"],
+          datasets: [{
+            label: "5-Day Median Bond Spread (bps)",
+            data: [state.values.coreweave, state.values.oracle, 99, 69, 61, 23],
+            backgroundColor: ["#ff3b30", "#f5c518", "#38bdf8", "#38bdf8", "#00d26a", "#00d26a"]
+          }]
+        },
+        options: { ...chartCommonOpts("bps"), indexAxis: "y" }
+      });
+    }
+
+    destroyChart("credIssue");
+    const c2 = document.getElementById("credIssueChart");
+    if (c2) {
+      charts.credIssue = new Chart(c2, {
+        type: "bar",
+        data: {
+          labels: ["2025", "2026"],
+          datasets: [{
+            label: "5 Hyperscalers Bond Issuance ($bn)",
+            data: [108.4, 288.6],
+            backgroundColor: ["#38bdf8", "#ff8c00"]
+          }]
+        },
+        options: chartCommonOpts("$bn")
+      });
+    }
+  }
+
+  function renderCurvCharts() {
+    destroyChart("fullCurve");
+    const c1 = document.getElementById("fullCurveChart");
+    if (c1) {
+      charts.fullCurve = new Chart(c1, {
+        type: "line",
+        data: {
+          labels: ["4W", "3M", "6M", "1Y", "2Y", "3Y", "5Y", "7Y", "10Y", "20Y", "30Y"],
+          datasets: [
+            {
+              label: "US Nominal Yield (%)",
+              data: [4.18, 4.43, 4.66, 4.73, 4.86, 4.86, 4.90, 4.98, state.values.us10y, 5.52, 5.49],
+              borderColor: "#ff8c00",
+              backgroundColor: "rgba(255,140,0,0.1)",
+              fill: true,
+              tension: 0.2
+            },
+            {
+              label: "US TIPS Real (%)",
+              data: [null, null, null, null, null, null, 2.74, null, 2.89, null, 3.35],
+              borderColor: "#38bdf8",
+              borderDash: [4, 4],
+              spanGaps: true,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: chartCommonOpts("%")
+      });
+    }
+
+    destroyChart("global10y");
+    const c2 = document.getElementById("global10yChart");
+    if (c2) {
+      charts.global10y = new Chart(c2, {
+        type: "bar",
+        data: {
+          labels: ["China", "Japan", "Germany", "Canada", "Italy", "France", "Australia", "UK", "US", "India", "Brazil"],
+          datasets: [{
+            label: "10Y Sovereign Yield (%)",
+            data: [1.55, state.values.jgb10y, 3.30, 3.74, 4.40, 4.75, 4.87, 5.09, state.values.us10y, 7.28, 13.94],
+            backgroundColor: ["#667080", "#ff8c00", "#38bdf8", "#00d26a", "#f5c518", "#ff3b30", "#38bdf8", "#38bdf8", "#ff8c00", "#f5c518", "#d8b4fe"]
+          }]
+        },
+        options: chartCommonOpts("%")
+      });
+    }
+  }
+
+  function updateStressTest() {
+    const oil = parseFloat(document.getElementById("slOil").value);
+    const y10 = parseFloat(document.getElementById("sl10y").value);
+    const oat = parseFloat(document.getElementById("slOat").value);
+    const ai = parseFloat(document.getElementById("slAi").value);
+
+    document.getElementById("slOilVal").textContent = "$" + oil;
+    document.getElementById("sl10yVal").textContent = y10.toFixed(2) + "%";
+    document.getElementById("slOatVal").textContent = oat + " bps";
+    document.getElementById("slAiVal").textContent = (ai > 0 ? "+" : "") + ai + "%";
+
+    const dOil = oil - 87;
+    const d10y = y10 - 5.09;
+    const dOat = oat - 145;
+
+    const sleeves = [
+      { l: "Long Energy / CAD", val: +(dOil * 0.35).toFixed(1) },
+      { l: "Long Gold", val: +(dOil * 0.12 - d10y * 6.5 - ai * 0.08).toFixed(1) },
+      { l: "Short-Dur UST (1–3Y)", val: +(-d10y * 1.6 + (ai < -10 ? 1.5 : 0)).toFixed(1) },
+      { l: "Short FR OAT", val: +(dOat * 0.11).toFixed(1) },
+      { l: "US Tech / Semis", val: +(ai * 0.9 - d10y * 5.2).toFixed(1) },
+      { l: "Euro Equities", val: +(-dOat * 0.05 - dOil * 0.08 + ai * 0.25).toFixed(1) }
+    ];
+    const net = (sleeves.reduce((s, x) => s + x.val, 0) / sleeves.length).toFixed(1);
+    const totEl = document.getElementById("scenTotal");
+    totEl.textContent = `NET EST: ${net > 0 ? "+" : ""}${net}%`;
+    totEl.className = `font-bold ${net >= 0 ? "text-[#00d26a]" : "text-[#ff5b52]"}`;
+
+    destroyChart("stress");
+    const c = document.getElementById("stressChart");
+    if (c) {
+      charts.stress = new Chart(c, {
+        type: "bar",
+        data: {
+          labels: sleeves.map(s => s.l),
+          datasets: [{
+            label: "Estimated Impact (%)",
+            data: sleeves.map(s => s.val),
+            backgroundColor: sleeves.map(s => s.val >= 0 ? "#00d26a" : "#ff3b30")
+          }]
+        },
+        options: chartCommonOpts("%")
+      });
+    }
+  }
+
+  // ===================== NAVIGATION & COMMANDS =====================
+  function switchTab(tab) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+    document.querySelectorAll(".btn-fn").forEach(b => b.classList.remove("active"));
+    const panel = document.getElementById("tab-" + tab);
+    const btn = document.querySelector(`.btn-fn[data-tab="${tab}"]`);
+    if (panel) panel.classList.remove("hidden");
+    if (btn) btn.classList.add("active");
+
+    if (tab === "top") renderTopCurveChart();
+    if (tab === "cred") renderCredCharts();
+    if (tab === "curv") renderCurvCharts();
+    if (tab === "risk") updateStressTest();
+  }
+  window.switchTab = switchTab;
+
+  function refreshAll() {
+    renderTicker();
+    renderTopKpis();
+    renderTriggers();
+    renderTopCurveChart();
+  }
+
+  window.resetBaseline = function() {
+    state.values = { ...BASELINE_VALUES };
+    state.timestamp = DEFAULT_TIMESTAMP;
+    saveState();
+    refreshAll();
+    showToast("RESET TO DEC 31, 2026 VERIFIED BASELINE", "ok");
+  };
+
+  window.exportJsonSnapshot = function() {
+    const payload = JSON.stringify({ timestamp: state.timestamp, values: state.values }, null, 2);
+    const blob = new Blob([payload], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "macro-2027-snapshot.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("EXPORTED macro-2027-snapshot.json", "ok");
+  };
+
+  window.handleJsonFile = function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(reader.result);
+        const vals = obj.values || obj;
+        state.values = { ...state.values, ...vals };
+        state.timestamp = obj.timestamp || ("IMPORTED: " + new Date().toLocaleDateString());
+        saveState();
+        refreshAll();
+        showToast("IMPORTED SNAPSHOT FILE SUCCESSFULLY", "ok");
+      } catch (err) {
+        showToast("INVALID JSON FILE", "err");
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  window.applyPastedJson = function() {
+    try {
+      const obj = JSON.parse(document.getElementById("jsonPasteBox").value);
+      const vals = obj.values || obj;
+      state.values = { ...state.values, ...vals };
+      state.timestamp = obj.timestamp || ("PASTED: " + new Date().toLocaleDateString());
+      saveState();
+      refreshAll();
+      showToast("APPLIED JSON SNAPSHOT", "ok");
+    } catch (err) {
+      showToast("JSON PARSE ERROR — CHECK SYNTAX", "err");
+    }
+  };
+
+  window.fetchRssFeed = async function() {
+    const url = document.getElementById("rssFeedUrl").value.trim();
+    const pill = document.getElementById("rssStatusPill");
+    const box = document.getElementById("rssHeadlines");
+    pill.textContent = "POLLING...";
+    pill.className = "badge badge-watch";
+    box.innerHTML = `<div class="text-[#f5c518]">Fetching public RSS feed...</div>`;
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!data.items || !data.items.length) throw new Error("No items");
+      pill.textContent = "LIVE RSS OK";
+      pill.className = "badge badge-ok";
+      box.innerHTML = data.items.slice(0, 8).map(it => `
+        <a href="${it.link}" target="_blank" rel="noopener noreferrer"
+           class="block border-b border-[#1c2028] pb-1.5 hover:text-[#ff8c00]">
+          <span class="text-[#667080] text-[10px]">${(it.pubDate || "").slice(0, 16)}</span>
+          <div class="text-[#e8ecf1]">${it.title}</div>
+        </a>
+      `).join("");
+      showToast("RSS HEADLINES UPDATED", "ok");
+    } catch (err) {
+      pill.textContent = "OFFLINE / FALLBACK";
+      pill.className = "badge badge-breach";
+      box.innerHTML = `<div class="text-[#ff5b52]">Unable to reach RSS bridge (${err.message}). Terminal remains fully operational on verified Dec 31, 2026 baseline.</div>`;
+    }
+  };
+
+  // ===================== EVENT WIRING =====================
+  document.querySelectorAll(".btn-fn[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById("cmdForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = document.getElementById("cmdInput").value.trim().toLowerCase();
+    const map = { top: "top", f1: "top", trig: "trig", f2: "trig", mat: "mat", f3: "mat", cred: "cred", f4: "cred", curv: "curv", f5: "curv", risk: "risk", f6: "risk", cal: "cal", f7: "cal", data: "data", f8: "data", rss: "data", can: "top" };
+    if (map[raw]) {
+      switchTab(map[raw]);
+      document.getElementById("cmdInput").value = "";
+      showToast("OPENED " + map[raw].toUpperCase());
+    } else {
+      showToast("UNKNOWN CMD: TRY TOP, TRIG, MAT, CRED, CURV, RISK, CAL, DATA", "err");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    const fMap = { F1: "top", F2: "trig", F3: "mat", F4: "cred", F5: "curv", F6: "risk", F7: "cal", F8: "data" };
+    if (fMap[e.key]) {
+      e.preventDefault();
+      switchTab(fMap[e.key]);
+    }
+  });
+
+  document.querySelectorAll(".trig-filter").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".trig-filter").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    state.trigFilter = b.dataset.tfilter;
+    renderTriggers();
+  }));
+
+  document.querySelectorAll(".mat-filter").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".mat-filter").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    state.matView = b.dataset.mview;
+    renderMatrix();
+  }));
+
+  document.querySelectorAll(".cal-filter").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".cal-filter").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    state.calFilter = b.dataset.cfilter;
+    renderCalendar();
+  }));
+
+  const SCENARIOS = {
+    base:    { oil: 87,  y10: 5.09, oat: 145, ai: 0 },
+    hormuz:  { oil: 140, y10: 5.65, oat: 165, ai: -12 },
+    deepseek:{ oil: 80,  y10: 4.55, oat: 155, ai: -32 },
+    oat:     { oil: 90,  y10: 5.15, oat: 215, ai: -8 },
+    elnino:  { oil: 108, y10: 5.45, oat: 158, ai: -10 }
+  };
+  document.querySelectorAll(".scen-btn").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".scen-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const sc = SCENARIOS[b.dataset.scen];
+    document.getElementById("slOil").value = sc.oil;
+    document.getElementById("sl10y").value = sc.y10;
+    document.getElementById("slOat").value = sc.oat;
+    document.getElementById("slAi").value = sc.ai;
+    updateStressTest();
+  }));
+  ["slOil", "sl10y", "slOat", "slAi"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateStressTest);
+  });
+
+  function updateClock() {
+    const now = new Date();
+    document.getElementById("clockDisplay").textContent = now.toISOString().slice(11, 19) + " UTC";
+  }
+
+  // ===================== INIT =====================
+  loadState();
+  refreshAll();
+  renderMatrix();
+  renderFx();
+  renderCalendar();
+  renderSources();
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ===================== AUTO-SYNC ./data.json (30-MIN LIVE FEED) =====================
+  async function syncAutoFeed() {
+    try {
+      const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (payload && payload.values) {
+        state.values = { ...state.values, ...payload.values };
+        if (payload.timestamp) state.timestamp = payload.timestamp;
+        refreshAll();
+        if (Array.isArray(payload.headlines) && payload.headlines.length) {
+          const box = document.getElementById("rssHeadlines");
+          const pill = document.getElementById("rssStatusPill");
+          if (pill) {
+            pill.textContent = "AUTO FEED OK";
+            pill.className = "badge badge-ok";
+          }
+          if (box) {
+            box.innerHTML = payload.headlines.slice(0, 12).map(it => `
+              <a href="${it.link || '#'}" target="_blank" rel="noopener noreferrer"
+                 class="block border-b border-[#1c2028] pb-1.5 hover:text-[#ff8c00]">
+                <span class="text-[#ff8c00] text-[10px] font-bold">[${it.tag || 'NEWS'}]</span>
+                <span class="text-[#667080] text-[10px] ml-1">${(it.pubDate || '').slice(0, 16)}</span>
+                <div class="text-[#e8ecf1]">${it.title || ''}</div>
+              </a>
+            `).join("");
+          }
+        }
+      }
+    } catch (e) {
+      // Standalone mode without data.json: silently remain on verified baseline
+    }
+  }
+  syncAutoFeed();
+  setInterval(syncAutoFeed, 30 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
