@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 07:02 UTC)",
-  "updatedAtUtc": "2026-12-31T07:02:01.878336Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 08:27 UTC)",
+  "updatedAtUtc": "2026-12-31T08:27:25.043876Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,15 +43,15 @@
   "headlines": [
     {
       "tag": "MACRO",
-      "title": "Factbox-Asian financial firms tighten online controls amid cyber threats over holidays",
-      "link": "https://www.investing.com/news/economy-news/factboxasian-financial-firms-tighten-online-controls-amid-cyber-threats-over-holidays-5108467",
-      "pubDate": "2026-12-31 06:18:26"
+      "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
+      "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
+      "pubDate": "2026-12-31 08:24:29"
     },
     {
       "tag": "MACRO",
-      "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
-      "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
-      "pubDate": "2026-12-31 06:12:43"
+      "title": "Factbox-Asian financial firms tighten online controls amid cyber threats over holidays",
+      "link": "https://www.investing.com/news/economy-news/factboxasian-financial-firms-tighten-online-controls-amid-cyber-threats-over-holidays-5108467",
+      "pubDate": "2026-12-31 06:18:26"
     },
     {
       "tag": "MACRO",
@@ -79,6 +79,18 @@
     },
     {
       "tag": "ENERGY",
+      "title": "U.S. Rig Count Posts First Annual Gain Since 2022",
+      "link": "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
+      "pubDate": "Thu, 31 Dec 2026 01:53"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "Oil Prices Jump 4.5% as Trump Weighs New Iran Strikes",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
+      "pubDate": "Thu, 31 Dec 2026 01:47"
+    },
+    {
+      "tag": "ENERGY",
       "title": "How Exxon and Chevron Could Rewrite Iraq\u2019s Oil Future",
       "link": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
       "pubDate": "Wed, 30 Dec 2026 18:00"
@@ -100,18 +112,6 @@
       "title": "Russia's Biggest Arctic LNG Plant Slows Before EU Ban",
       "link": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
       "pubDate": "Wed, 30 Dec 2026 12:00"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "Brazil's Pre-Salt Mero Oilfield Tops 800,000 Barrels a Day",
-      "link": "https://oilprice.com/Latest-Energy-News/World-News/Brazils-Pre-Salt-Mero-Oilfield-Tops-800000-Barrels-a-Day.html",
-      "pubDate": "Wed, 30 Dec 2026 11:30"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "Recruitment Giant Warns AI Is \u2018Devouring\u2019 British Jobs",
-      "link": "https://oilprice.com/Energy/Energy-General/Recruitment-Giant-Warns-AI-Is-Devouring-British-Jobs.html",
-      "pubDate": "Wed, 30 Dec 2026 11:00"
     }
   ]
 }
