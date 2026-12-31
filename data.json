@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 15:45 UTC)",
-  "updatedAtUtc": "2026-12-31T15:45:04.008367Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 16:46 UTC)",
+  "updatedAtUtc": "2026-12-31T16:46:19.776298Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,6 +43,18 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Fed injects $20.5B in repo facility ahead of year-end",
+      "link": "https://www.investing.com/news/economy-news/fed-injects-205b-in-repo-facility-ahead-of-yearend-5108922",
+      "pubDate": "2026-12-31 16:12:22"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Wall St set for weakest year since 2022 as AI jitters, rate hikes hurt",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2026-12-31 16:00:26"
+    },
+    {
+      "tag": "MACRO",
       "title": "Bitcoin likely to remain subdued next year after a painful 2026",
       "link": "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5108873",
       "pubDate": "2026-12-31 15:18:21"
@@ -52,12 +64,6 @@
       "title": "Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say",
       "link": "https://www.investing.com/news/economy-news/hackers-race-to-weaponize-recently-discovered-ios-vulnerabilities-researchers-say-5108862",
       "pubDate": "2026-12-31 15:12:52"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Wall St headed for weakest year since 2022 as AI jitters, rate hikes dent appetite",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2026-12-31 15:08:03"
     },
     {
       "tag": "MACRO",
@@ -72,10 +78,10 @@
       "pubDate": "2026-12-31 14:42:18"
     },
     {
-      "tag": "MACRO",
-      "title": "Analysis-From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
-      "link": "https://www.investing.com/news/economy-news/analysisfrom-solar-power-to-alleged-spying-trump-strikes-threaten-chinacuba-ties-5108666",
-      "pubDate": "2026-12-31 14:24:22"
+      "tag": "ENERGY",
+      "title": "Central Asia Courts Global Investors as Its Energy Crisis Deepens",
+      "link": "https://oilprice.com/Energy/Energy-General/Central-Asia-Courts-Global-Investors-as-Its-Energy-Crisis-Deepens.html",
+      "pubDate": "Thu, 31 Dec 2026 10:00"
     },
     {
       "tag": "ENERGY",
@@ -106,12 +112,6 @@
       "title": "China\u2019s Diesel Exports Set for 40% Jump in January",
       "link": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
       "pubDate": "Wed, 30 Dec 2026 14:00"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "China Challenges U.S. AI Dominance With New Global Organization",
-      "link": "https://oilprice.com/Geopolitics/Asia/China-Challenges-US-AI-Dominance-With-New-Global-Organization.html",
-      "pubDate": "Wed, 30 Dec 2026 13:00"
     }
   ]
 }
