@@ -24,6 +24,17 @@ jobs:
       - name: Run data updater
         run: python3 update_data.py
 
+      - name: Send phone push alert if real changes occurred (ntfy.sh)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ] && [ -s last_diff.txt ]; then
+            echo "Sending ntfy push notification..."
+            curl -fsS -H "Title: MACRO-2027 Change Alert" -H "Tags: chart_with_upwards_trend" --data-binary @last_diff.txt "https://ntfy.sh/$NTFY_TOPIC"
+          else
+            echo "No changes (or NTFY_TOPIC not set) — staying silent."
+          fi
+
       - name: Commit updated data.json if changed
         run: |
           git config user.name "github-actions[bot]"
