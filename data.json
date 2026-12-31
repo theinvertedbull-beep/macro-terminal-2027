@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 10:19 UTC)",
-  "updatedAtUtc": "2026-12-31T10:19:53.724687Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 11:15 UTC)",
+  "updatedAtUtc": "2026-12-31T11:15:54.035296Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,6 +43,12 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Outflows, Iran war end Indian shares\u2019 11-year winning streak; earnings brighten 2027 outlook",
+      "link": "https://www.investing.com/news/economy-news/outflows-iran-war-end-indian-shares-11year-winning-streak-earnings-brighten-2027-outlook-5108507",
+      "pubDate": "2026-12-31 11:00:22"
+    },
+    {
+      "tag": "MACRO",
       "title": "Markets in 2026: Bombs, bonds and bots",
       "link": "https://www.investing.com/news/economy-news/markets-in-2026-bombs-bonds-and-bots-5107292",
       "pubDate": "2026-12-31 09:48:42"
@@ -61,12 +67,6 @@
     },
     {
       "tag": "MACRO",
-      "title": "Outflows, Iran war end Indian shares\u2019 11-year winning streak; earnings brighten 2027 outlook",
-      "link": "https://www.investing.com/news/economy-news/outflows-iran-war-end-indian-shares-11year-winning-streak-earnings-brighten-2027-outlook-5108507",
-      "pubDate": "2026-12-31 08:42:37"
-    },
-    {
-      "tag": "MACRO",
       "title": "China passes financial sector law to tighten oversight, protect investors",
       "link": "https://www.investing.com/news/economy-news/china-passes-financial-sector-law-to-tighten-oversight-protect-investors-5108506",
       "pubDate": "2026-12-31 08:42:21"
@@ -76,6 +76,18 @@
       "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
       "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
       "pubDate": "2026-12-31 08:24:29"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "Oil\u2019s War Premium Returns With a Vengeance",
+      "link": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
+      "pubDate": "Thu, 31 Dec 2026 05:12"
+    },
+    {
+      "tag": "ENERGY",
+      "title": "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear",
+      "link": "https://oilprice.com/Geopolitics/Europe/Europes-New-Russia-Sanctions-Reveal-a-Deeper-Security-Fear.html",
+      "pubDate": "Thu, 31 Dec 2026 04:36"
     },
     {
       "tag": "ENERGY",
@@ -91,12 +103,6 @@
     },
     {
       "tag": "ENERGY",
-      "title": "How Exxon and Chevron Could Rewrite Iraq\u2019s Oil Future",
-      "link": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
-      "pubDate": "Wed, 30 Dec 2026 18:00"
-    },
-    {
-      "tag": "ENERGY",
       "title": "China\u2019s Diesel Exports Set for 40% Jump in January",
       "link": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
       "pubDate": "Wed, 30 Dec 2026 14:00"
@@ -106,12 +112,6 @@
       "title": "China Challenges U.S. AI Dominance With New Global Organization",
       "link": "https://oilprice.com/Geopolitics/Asia/China-Challenges-US-AI-Dominance-With-New-Global-Organization.html",
       "pubDate": "Wed, 30 Dec 2026 13:00"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "Russia's Biggest Arctic LNG Plant Slows Before EU Ban",
-      "link": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
-      "pubDate": "Wed, 30 Dec 2026 12:00"
     }
   ]
 }
