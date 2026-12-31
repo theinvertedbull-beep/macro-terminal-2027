@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 22:36 UTC)",
-  "updatedAtUtc": "2026-12-31T22:36:39.356696Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 23:32 UTC)",
+  "updatedAtUtc": "2026-12-31T23:32:50.751314Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,6 +43,12 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Trump to impose 35% tariff on Canadian auto imports",
+      "link": "https://www.investing.com/news/economy-news/trump-to-impose-35-tariff-on-canadian-auto-imports-5109511",
+      "pubDate": "2026-12-31 23:08:24"
+    },
+    {
+      "tag": "MACRO",
       "title": "US raises tariff on Canadian passenger vehicles to 35% from 25%",
       "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
       "pubDate": "2026-12-31 22:30:19"
@@ -70,12 +76,6 @@
       "title": "Fed injects $20.5 billion in repo facility ahead of year-end",
       "link": "https://www.investing.com/news/economy-news/fed-injects-205b-in-repo-facility-ahead-of-yearend-5108922",
       "pubDate": "2026-12-31 20:06:19"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Dollar posts best year in a decade",
-      "link": "https://www.investing.com/news/economy-news/dollar-heads-for-best-year-since-2015-5108817",
-      "pubDate": "2026-12-31 19:54:58"
     },
     {
       "tag": "ENERGY",
