@@ -1,9 +1,9 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 20:37 UTC)",
-  "updatedAtUtc": "2026-12-31T20:37:10.463834Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 21:34 UTC)",
+  "updatedAtUtc": "2026-12-31T21:34:33.858973Z",
   "mode": "live_auto",
   "values": {
-    "us10y": 5.07,
+    "us10y": 5.06,
     "oatBund": 145,
     "brent": 88.09,
     "wti": 80.9,
@@ -25,7 +25,7 @@
     "source": "PreventionWeb / Baseline"
   },
   "fieldMeta": {
-    "us10y": "FRED DGS10 (2026-12-29)",
+    "us10y": "FRED DGS10 (2026-12-30)",
     "brent": "FRED DCOILBRENTEU (2026-12-29)",
     "wti": "FRED DCOILWTICO (2026-12-29)",
     "usdjpy": "FRED DEXJPUS (2026-12-24)",
@@ -43,9 +43,15 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "US stocks stumble to end 2026, down for fourth straight day",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2026-12-31 21:06:33"
+    },
+    {
+      "tag": "MACRO",
       "title": "New Trump consumer watchdog rescinds plan to slash agency workforce, email says",
       "link": "https://www.investing.com/news/economy-news/new-trump-consumer-watchdog-rescinds-plan-to-slash-agency-workforce-email-says-5109068",
-      "pubDate": "2026-12-31 20:24:19"
+      "pubDate": "2026-12-31 20:30:20"
     },
     {
       "tag": "MACRO",
@@ -58,12 +64,6 @@
       "title": "Dollar posts best year in a decade",
       "link": "https://www.investing.com/news/economy-news/dollar-heads-for-best-year-since-2015-5108817",
       "pubDate": "2026-12-31 19:54:58"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Equities stumble towards their weakest year since 2022 as AI worries, rate hikes weigh",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2026-12-31 19:54:44"
     },
     {
       "tag": "MACRO",
