@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 16:46 UTC)",
-  "updatedAtUtc": "2026-12-31T16:46:19.776298Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 17:43 UTC)",
+  "updatedAtUtc": "2026-12-31T17:43:28.799519Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,39 +43,39 @@
   "headlines": [
     {
       "tag": "MACRO",
-      "title": "Fed injects $20.5B in repo facility ahead of year-end",
-      "link": "https://www.investing.com/news/economy-news/fed-injects-205b-in-repo-facility-ahead-of-yearend-5108922",
-      "pubDate": "2026-12-31 16:12:22"
+      "title": "Wall St set for weakest year since 2022 as AI jitters, rate hikes weigh",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2026-12-31 17:18:35"
     },
     {
       "tag": "MACRO",
-      "title": "Wall St set for weakest year since 2022 as AI jitters, rate hikes hurt",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2026-12-31 16:00:26"
+      "title": "Fed injects $20.5B in repo facility ahead of year-end",
+      "link": "https://www.investing.com/news/economy-news/fed-injects-205b-in-repo-facility-ahead-of-yearend-5108922",
+      "pubDate": "2026-12-31 16:54:39"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Analysis-Dollar may wrong-foot bears again in 2027, investors say",
+      "link": "https://www.investing.com/news/economy-news/analysisdollar-may-wrongfoot-bears-again-in-2027-investors-say-5108852",
+      "pubDate": "2026-12-31 16:54:24"
+    },
+    {
+      "tag": "MACRO",
+      "title": "China passes financial sector law to tighten oversight, protect investors",
+      "link": "https://www.investing.com/news/economy-news/china-passes-financial-sector-law-to-tighten-oversight-protect-investors-5108506",
+      "pubDate": "2026-12-31 16:48:30"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
+      "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
+      "pubDate": "2026-12-31 16:42:44"
     },
     {
       "tag": "MACRO",
       "title": "Bitcoin likely to remain subdued next year after a painful 2026",
       "link": "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5108873",
       "pubDate": "2026-12-31 15:18:21"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say",
-      "link": "https://www.investing.com/news/economy-news/hackers-race-to-weaponize-recently-discovered-ios-vulnerabilities-researchers-say-5108862",
-      "pubDate": "2026-12-31 15:12:52"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Analysis-Dollar may wrong-foot bears again in 2027, investors say",
-      "link": "https://www.investing.com/news/economy-news/analysisdollar-may-wrongfoot-bears-again-in-2027-investors-say-5108852",
-      "pubDate": "2026-12-31 15:06:59"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Dollar heads for best year since 2015",
-      "link": "https://www.investing.com/news/economy-news/dollar-heads-for-best-year-since-2015-5108817",
-      "pubDate": "2026-12-31 14:42:18"
     },
     {
       "tag": "ENERGY",
