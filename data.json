@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 05:58 UTC)",
-  "updatedAtUtc": "2026-12-31T05:58:58.440034Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 07:02 UTC)",
+  "updatedAtUtc": "2026-12-31T07:02:01.878336Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,6 +43,18 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Factbox-Asian financial firms tighten online controls amid cyber threats over holidays",
+      "link": "https://www.investing.com/news/economy-news/factboxasian-financial-firms-tighten-online-controls-amid-cyber-threats-over-holidays-5108467",
+      "pubDate": "2026-12-31 06:18:26"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
+      "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
+      "pubDate": "2026-12-31 06:12:43"
+    },
+    {
+      "tag": "MACRO",
       "title": "Stocks drift, dollar stands tall as AI worries loom over 2027",
       "link": "https://www.investing.com/news/economy-news/stocks-dip-dollar-stands-tall-as-ai-worries-loom-over-2027-5108446",
       "pubDate": "2026-12-31 05:12:21"
@@ -64,18 +76,6 @@
       "title": "U.S. to impose 15% tariff on refined copper imports; prices spike",
       "link": "https://www.investing.com/news/economy-news/us-to-impose-15-tariff-on-refined-copper-imports-prices-spike-5108453",
       "pubDate": "2026-12-31 03:59:05"
-    },
-    {
-      "tag": "MACRO",
-      "title": "China extends tariff suspensions on Canadian farm, seafood goods through 2028",
-      "link": "https://www.investing.com/news/economy-news/china-extends-tariff-suspensions-on-canadian-farm-seafood-goods-through-2028-5108448",
-      "pubDate": "2026-12-31 03:54:17"
-    },
-    {
-      "tag": "MACRO",
-      "title": "China\u2019s factory slump persists in December as demand sags",
-      "link": "https://www.investing.com/news/economy-news/chinas-factory-sector-extends-contraction-in-december-pmi-shows-5108407",
-      "pubDate": "2026-12-31 03:24:30"
     },
     {
       "tag": "ENERGY",
