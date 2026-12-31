@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 11:15 UTC)",
-  "updatedAtUtc": "2026-12-31T11:15:54.035296Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 12:12 UTC)",
+  "updatedAtUtc": "2026-12-31T12:12:44.285218Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,39 +43,39 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Analysis-From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
+      "link": "https://www.investing.com/news/economy-news/analysisfrom-solar-power-to-alleged-spying-trump-strikes-threaten-chinacuba-ties-5108666",
+      "pubDate": "2026-12-31 12:00:52"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Wall St set for weakest year since 2022 as AI jitters, rate hikes dent appetite",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2026-12-31 12:00:22"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Morgan Stanley sees Fed hiking 3 times in 2027",
+      "link": "https://www.investing.com/news/economy-news/morgan-stanley-sees-fed-hiking-3-times-in-2027-5108650",
+      "pubDate": "2026-12-31 11:38:26"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Oil and copper jump as Trump imposes new tariffs and speculation grows over Iran",
+      "link": "https://www.investing.com/news/economy-news/stocks-dip-dollar-stands-tall-as-ai-worries-loom-over-2027-5108446",
+      "pubDate": "2026-12-31 11:24:22"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Jobs data could provide early 2027 jolt for US stocks",
+      "link": "https://www.investing.com/news/economy-news/jobs-data-could-provide-early-2027-jolt-for-us-stocks-5108602",
+      "pubDate": "2026-12-31 11:07:02"
+    },
+    {
+      "tag": "MACRO",
       "title": "Outflows, Iran war end Indian shares\u2019 11-year winning streak; earnings brighten 2027 outlook",
       "link": "https://www.investing.com/news/economy-news/outflows-iran-war-end-indian-shares-11year-winning-streak-earnings-brighten-2027-outlook-5108507",
       "pubDate": "2026-12-31 11:00:22"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Markets in 2026: Bombs, bonds and bots",
-      "link": "https://www.investing.com/news/economy-news/markets-in-2026-bombs-bonds-and-bots-5107292",
-      "pubDate": "2026-12-31 09:48:42"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Fed hawkishness, Iran tensions and copper tariffs - What\u2019s moving markets",
-      "link": "https://www.investing.com/news/economy-news/fed-hawkishness-iran-tensions-and-copper-tariffs--whats-moving-markets-5108496",
-      "pubDate": "2026-12-31 09:01:12"
-    },
-    {
-      "tag": "MACRO",
-      "title": "China passes financial law to boost investor protections, curb illegal activity",
-      "link": "https://www.investing.com/news/economy-news/china-passes-financial-law-to-boost-investor-protections-curb-illegal-activity-5108529",
-      "pubDate": "2026-12-31 08:53:37"
-    },
-    {
-      "tag": "MACRO",
-      "title": "China passes financial sector law to tighten oversight, protect investors",
-      "link": "https://www.investing.com/news/economy-news/china-passes-financial-sector-law-to-tighten-oversight-protect-investors-5108506",
-      "pubDate": "2026-12-31 08:42:21"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Analysis-Wars, hacks and the AI race top investors\u2019 2027 geopolitical risk watchlist",
-      "link": "https://www.investing.com/news/economy-news/analysiswars-hacks-and-the-ai-race-top-investors-2027-geopolitical-risk-watchlist-5108464",
-      "pubDate": "2026-12-31 08:24:29"
     },
     {
       "tag": "ENERGY",
