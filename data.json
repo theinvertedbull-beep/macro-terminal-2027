@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 13:33 UTC)",
-  "updatedAtUtc": "2026-12-31T13:33:10.225377Z",
+  "timestamp": "LIVE AUTO (Dec 31, 2026 14:50 UTC)",
+  "updatedAtUtc": "2026-12-31T14:50:36.279046Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.07,
@@ -43,6 +43,30 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Dollar heads for best year since 2015",
+      "link": "https://www.investing.com/news/economy-news/dollar-heads-for-best-year-since-2015-5108817",
+      "pubDate": "2026-12-31 14:42:18"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Analysis-From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
+      "link": "https://www.investing.com/news/economy-news/analysisfrom-solar-power-to-alleged-spying-trump-strikes-threaten-chinacuba-ties-5108666",
+      "pubDate": "2026-12-31 14:24:22"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Oil and copper jump as Trump imposes tariffs and Iran speculation grows",
+      "link": "https://www.investing.com/news/economy-news/stocks-dip-dollar-stands-tall-as-ai-worries-loom-over-2027-5108446",
+      "pubDate": "2026-12-31 14:18:42"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Wall St headed for weakest year since 2022 as AI jitters, rate hikes dent appetite",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2026-12-31 14:12:28"
+    },
+    {
+      "tag": "MACRO",
       "title": "China vows to prioritise jobs, extend social insurance to more gig workers",
       "link": "https://www.investing.com/news/economy-news/china-vows-to-prioritise-jobs-extend-social-insurance-to-more-gig-workers-5108707",
       "pubDate": "2026-12-31 13:06:20"
@@ -52,30 +76,6 @@
       "title": "Why TD Cowen says 2027 starts with 10 policy questions and little certainty",
       "link": "https://www.investing.com/news/economy-news/why-td-cowen-says-2027-starts-with-10-policy-questions-and-little-certainty-5108702",
       "pubDate": "2026-12-31 12:43:08"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Oil and copper jump as Trump imposes new tariffs and speculation grows over Iran",
-      "link": "https://www.investing.com/news/economy-news/stocks-dip-dollar-stands-tall-as-ai-worries-loom-over-2027-5108446",
-      "pubDate": "2026-12-31 12:18:55"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Indian bonds suffer worst year since 2022 on oil shock, rate hikes",
-      "link": "https://www.investing.com/news/economy-news/indian-bonds-suffer-worst-year-since-2022-on-oil-shock-rate-hikes-5108684",
-      "pubDate": "2026-12-31 12:12:22"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Analysis-From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
-      "link": "https://www.investing.com/news/economy-news/analysisfrom-solar-power-to-alleged-spying-trump-strikes-threaten-chinacuba-ties-5108666",
-      "pubDate": "2026-12-31 12:00:52"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Wall St set for weakest year since 2022 as AI jitters, rate hikes dent appetite",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2026-12-31 12:00:22"
     },
     {
       "tag": "ENERGY",
