@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 01, 2027 17:35 UTC)",
-  "updatedAtUtc": "2027-01-01T17:35:31.704492Z",
+  "timestamp": "LIVE AUTO (Jan 01, 2027 18:42 UTC)",
+  "updatedAtUtc": "2027-01-01T18:42:41.468786Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -79,6 +79,12 @@
     },
     {
       "tag": "ENERGY",
+      "title": "Mexico Bets Billions on Renewables After Years of Oil and Gas Dominance",
+      "link": "https://oilprice.com/Alternative-Energy/Renewable-Energy/Mexico-Bets-Billions-on-Renewables-After-Years-of-Oil-and-Gas-Dominance.html",
+      "pubDate": "Fri, 01 Jan 2027 12:00"
+    },
+    {
+      "tag": "ENERGY",
       "title": "Libya\u2019s Oil Revival Faces a Crisis of Confidence",
       "link": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
       "pubDate": "Thu, 31 Dec 2026 18:00"
@@ -106,12 +112,6 @@
       "title": "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear",
       "link": "https://oilprice.com/Geopolitics/Europe/Europes-New-Russia-Sanctions-Reveal-a-Deeper-Security-Fear.html",
       "pubDate": "Thu, 31 Dec 2026 04:36"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "U.S. Rig Count Posts First Annual Gain Since 2022",
-      "link": "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
-      "pubDate": "Thu, 31 Dec 2026 03:30"
     }
   ]
 }
