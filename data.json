@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 01, 2027 22:34 UTC)",
-  "updatedAtUtc": "2027-01-01T22:34:40.036674Z",
+  "timestamp": "LIVE AUTO (Jan 01, 2027 23:31 UTC)",
+  "updatedAtUtc": "2027-01-01T23:31:24.089913Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -79,6 +79,12 @@
     },
     {
       "tag": "ENERGY",
+      "title": "Cuba\u2019s Critical Minerals Come Under Scrutiny After U.S. Strike",
+      "link": "https://oilprice.com/Energy/Energy-General/Cubas-Critical-Minerals-Come-Under-Scrutiny-After-US-Strike.html",
+      "pubDate": "Fri, 01 Jan 2027 17:00"
+    },
+    {
+      "tag": "ENERGY",
       "title": "Democrats Prepare to Challenge Trump\u2019s Grip on US Foreign Policy",
       "link": "https://oilprice.com/Energy/Energy-General/Democrats-Prepare-to-Challenge-Trumps-Grip-on-US-Foreign-Policy.html",
       "pubDate": "Fri, 01 Jan 2027 16:00"
@@ -106,12 +112,6 @@
       "title": "Central Asia Courts Global Investors as Its Energy Crisis Deepens",
       "link": "https://oilprice.com/Energy/Energy-General/Central-Asia-Courts-Global-Investors-as-Its-Energy-Crisis-Deepens.html",
       "pubDate": "Thu, 31 Dec 2026 10:00"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "Oil\u2019s War Premium Returns With a Vengeance",
-      "link": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
-      "pubDate": "Thu, 31 Dec 2026 05:12"
     }
   ]
 }
