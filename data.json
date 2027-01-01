@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 01, 2027 09:23 UTC)",
-  "updatedAtUtc": "2027-01-01T09:23:33.123432Z",
+  "timestamp": "LIVE AUTO (Jan 01, 2027 10:22 UTC)",
+  "updatedAtUtc": "2027-01-01T10:22:01.567076Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,6 +43,12 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "US raises tariff on Canadian autos, intensifying trade war",
+      "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
+      "pubDate": "2027-01-01 09:48:36"
+    },
+    {
+      "tag": "MACRO",
       "title": "China vows countermeasures over U.S. car ban",
       "link": "https://www.investing.com/news/economy-news/china-vows-countermeasures-over-us-car-ban-5109641",
       "pubDate": "2027-01-01 08:18:42"
@@ -52,12 +58,6 @@
       "title": "New Trump consumer watchdog chief rescinds plan to cut agency staff, email says",
       "link": "https://www.investing.com/news/economy-news/new-trump-consumer-watchdog-rescinds-plan-to-slash-agency-workforce-email-says-5109068",
       "pubDate": "2027-01-01 02:48:24"
-    },
-    {
-      "tag": "MACRO",
-      "title": "US raises tariff on Canadian autos, intensifying trade war",
-      "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
-      "pubDate": "2027-01-01 02:30:23"
     },
     {
       "tag": "MACRO",
