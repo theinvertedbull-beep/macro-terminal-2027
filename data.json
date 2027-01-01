@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 01, 2027 02:01 UTC)",
-  "updatedAtUtc": "2027-01-01T02:01:55.447457Z",
+  "timestamp": "LIVE AUTO (Jan 01, 2027 03:22 UTC)",
+  "updatedAtUtc": "2027-01-01T03:22:26.752325Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,15 +43,21 @@
   "headlines": [
     {
       "tag": "MACRO",
-      "title": "US stocks stumble to end 2026, down for fourth straight day",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2027-01-01 00:48:24"
+      "title": "New Trump consumer watchdog chief rescinds plan to cut agency staff, email says",
+      "link": "https://www.investing.com/news/economy-news/new-trump-consumer-watchdog-rescinds-plan-to-slash-agency-workforce-email-says-5109068",
+      "pubDate": "2027-01-01 02:48:24"
     },
     {
       "tag": "MACRO",
       "title": "US raises tariff on Canadian autos, intensifying trade war",
       "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
-      "pubDate": "2027-01-01 00:36:20"
+      "pubDate": "2027-01-01 02:30:23"
+    },
+    {
+      "tag": "MACRO",
+      "title": "US stocks stumble to end 2026, down for fourth straight day",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2027-01-01 00:48:24"
     },
     {
       "tag": "MACRO",
@@ -70,12 +76,6 @@
       "title": "Trump to impose 35% tariff on Canadian auto imports",
       "link": "https://www.investing.com/news/economy-news/trump-to-impose-35-tariff-on-canadian-auto-imports-5109511",
       "pubDate": "2026-12-31 23:08:24"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Jobs data could provide early 2027 jolt for US stocks",
-      "link": "https://www.investing.com/news/economy-news/jobs-data-could-provide-early-2027-jolt-for-us-stocks-5108602",
-      "pubDate": "2026-12-31 22:00:20"
     },
     {
       "tag": "ENERGY",
