@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Dec 31, 2026 23:32 UTC)",
-  "updatedAtUtc": "2026-12-31T23:32:50.751314Z",
+  "timestamp": "LIVE AUTO (Jan 01, 2027 00:55 UTC)",
+  "updatedAtUtc": "2027-01-01T00:55:46.288335Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,15 +43,33 @@
   "headlines": [
     {
       "tag": "MACRO",
-      "title": "Trump to impose 35% tariff on Canadian auto imports",
-      "link": "https://www.investing.com/news/economy-news/trump-to-impose-35-tariff-on-canadian-auto-imports-5109511",
-      "pubDate": "2026-12-31 23:08:24"
+      "title": "US stocks stumble to end 2026, down for fourth straight day",
+      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
+      "pubDate": "2027-01-01 00:48:24"
     },
     {
       "tag": "MACRO",
-      "title": "US raises tariff on Canadian passenger vehicles to 35% from 25%",
+      "title": "US raises tariff on Canadian autos, intensifying trade war",
       "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
-      "pubDate": "2026-12-31 22:30:19"
+      "pubDate": "2027-01-01 00:36:20"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Sovereign funds cut US investments as Asia and AI attract more capital",
+      "link": "https://www.investing.com/news/economy-news/sovereign-funds-cut-us-investments-as-asia-and-ai-attract-more-capital-5109580",
+      "pubDate": "2027-01-01 00:06:22"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Norfolk Southern reaches $165 million settlements tied to 2023 Ohio train derailment",
+      "link": "https://www.investing.com/news/economy-news/norfolk-southern-reaches-165-million-settlements-tied-to-2023-ohio-train-derailment-5109565",
+      "pubDate": "2026-12-31 23:54:15"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Trump to impose 35% tariff on Canadian auto imports",
+      "link": "https://www.investing.com/news/economy-news/trump-to-impose-35-tariff-on-canadian-auto-imports-5109511",
+      "pubDate": "2026-12-31 23:08:24"
     },
     {
       "tag": "MACRO",
@@ -60,22 +78,10 @@
       "pubDate": "2026-12-31 22:00:20"
     },
     {
-      "tag": "MACRO",
-      "title": "New Trump consumer watchdog chief rescinds plan to cut agency staff, email says",
-      "link": "https://www.investing.com/news/economy-news/new-trump-consumer-watchdog-rescinds-plan-to-slash-agency-workforce-email-says-5109068",
-      "pubDate": "2026-12-31 21:42:16"
-    },
-    {
-      "tag": "MACRO",
-      "title": "US stocks stumble to end 2026, down for fourth straight day",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2026-12-31 21:36:30"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Fed injects $20.5 billion in repo facility ahead of year-end",
-      "link": "https://www.investing.com/news/economy-news/fed-injects-205b-in-repo-facility-ahead-of-yearend-5108922",
-      "pubDate": "2026-12-31 20:06:19"
+      "tag": "ENERGY",
+      "title": "Libya\u2019s Oil Revival Faces a Crisis of Confidence",
+      "link": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
+      "pubDate": "Thu, 31 Dec 2026 18:00"
     },
     {
       "tag": "ENERGY",
@@ -106,12 +112,6 @@
       "title": "U.S. Rig Count Posts First Annual Gain Since 2022",
       "link": "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
       "pubDate": "Thu, 31 Dec 2026 03:30"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "Oil Prices Jump 5.7% as Trump Weighs New Iran Strikes",
-      "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
-      "pubDate": "Thu, 31 Dec 2026 03:28"
     }
   ]
 }
