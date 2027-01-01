@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 01, 2027 21:32 UTC)",
-  "updatedAtUtc": "2027-01-01T21:32:52.034567Z",
+  "timestamp": "LIVE AUTO (Jan 01, 2027 22:34 UTC)",
+  "updatedAtUtc": "2027-01-01T22:34:40.036674Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -79,6 +79,12 @@
     },
     {
       "tag": "ENERGY",
+      "title": "Democrats Prepare to Challenge Trump\u2019s Grip on US Foreign Policy",
+      "link": "https://oilprice.com/Energy/Energy-General/Democrats-Prepare-to-Challenge-Trumps-Grip-on-US-Foreign-Policy.html",
+      "pubDate": "Fri, 01 Jan 2027 16:00"
+    },
+    {
+      "tag": "ENERGY",
       "title": "Mexico Bets Billions on Renewables After Years of Oil and Gas Dominance",
       "link": "https://oilprice.com/Alternative-Energy/Renewable-Energy/Mexico-Bets-Billions-on-Renewables-After-Years-of-Oil-and-Gas-Dominance.html",
       "pubDate": "Fri, 01 Jan 2027 12:00"
@@ -106,12 +112,6 @@
       "title": "Oil\u2019s War Premium Returns With a Vengeance",
       "link": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
       "pubDate": "Thu, 31 Dec 2026 05:12"
-    },
-    {
-      "tag": "ENERGY",
-      "title": "Europe\u2019s New Russia Sanctions Reveal a Deeper Security Fear",
-      "link": "https://oilprice.com/Geopolitics/Europe/Europes-New-Russia-Sanctions-Reveal-a-Deeper-Security-Fear.html",
-      "pubDate": "Thu, 31 Dec 2026 04:36"
     }
   ]
 }
