@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 01, 2027 12:11 UTC)",
-  "updatedAtUtc": "2027-01-01T12:11:50.727369Z",
+  "timestamp": "LIVE AUTO (Jan 01, 2027 13:32 UTC)",
+  "updatedAtUtc": "2027-01-01T13:32:44.295688Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,6 +43,12 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "Binance Wallet suspends crypto relay services after security incident",
+      "link": "https://www.investing.com/news/economy-news/binance-wallet-suspends-crypto-relay-services-after-security-incident-5109676",
+      "pubDate": "2027-01-01 12:00:54"
+    },
+    {
+      "tag": "MACRO",
       "title": "US raises tariff on Canadian autos, intensifying trade war",
       "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
       "pubDate": "2027-01-01 09:48:36"
@@ -70,12 +76,6 @@
       "title": "Sovereign funds cut US investments as Asia and AI attract more capital",
       "link": "https://www.investing.com/news/economy-news/sovereign-funds-cut-us-investments-as-asia-and-ai-attract-more-capital-5109580",
       "pubDate": "2027-01-01 00:06:22"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Norfolk Southern reaches $165 million settlements tied to 2023 Ohio train derailment",
-      "link": "https://www.investing.com/news/economy-news/norfolk-southern-reaches-165-million-settlements-tied-to-2023-ohio-train-derailment-5109565",
-      "pubDate": "2026-12-31 23:54:15"
     },
     {
       "tag": "ENERGY",
