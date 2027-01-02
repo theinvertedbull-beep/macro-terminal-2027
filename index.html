@@ -302,6 +302,47 @@
               </div>
             </div>
           </div>
+
+          <div class="panel">
+            <div class="panel-hdr">
+              <span>// US DOLLAR LIQUIDITY &amp; FUNDING PLUMBING (FRED RAW)</span>
+              <span id="liqStamp" class="text-[#9aa4b2]">AWAITING AUTO-SYNC</span>
+            </div>
+            <div class="p-3 space-y-2 tabular-nums">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                <div class="bg-[#0d0f13] border border-[#38bdf8]/40 p-2">
+                  <div class="text-[9px] text-[#667080]">NET LIQ (WALCL−TGA−RRP)</div>
+                  <div id="liqNetVal" class="text-[15px] font-bold text-[#38bdf8]">--</div>
+                  <div id="liqNetDate" class="text-[9px] text-[#667080]">FRED raw formula</div>
+                </div>
+                <div class="bg-[#0d0f13] border border-[#1f232b] p-2">
+                  <div class="text-[9px] text-[#667080]">SOFR − IORB SPREAD</div>
+                  <div id="liqSofrSpread" class="text-[15px] font-bold text-[#f5c518]">--</div>
+                  <div id="liqSofrDate" class="text-[9px] text-[#667080]">Funding stress (bps)</div>
+                </div>
+                <div class="bg-[#0d0f13] border border-[#1f232b] p-2">
+                  <div class="text-[9px] text-[#667080]">US HY OAS (BAMLH0A0HYM2)</div>
+                  <div id="liqHyOas" class="text-[15px] font-bold text-[#ff8c00]">--</div>
+                  <div id="liqHyDate" class="text-[9px] text-[#667080]">Credit spread (%)</div>
+                </div>
+                <div class="bg-[#0d0f13] border border-[#1f232b] p-2">
+                  <div class="text-[9px] text-[#667080]">10Y TIPS REAL (DFII10)</div>
+                  <div id="liqReal10" class="text-[15px] font-bold text-[#00d26a]">--</div>
+                  <div id="liqRealDate" class="text-[9px] text-[#667080]">Real yield (%)</div>
+                </div>
+              </div>
+              <div class="scroll-x">
+                <table class="t-table text-[11px]">
+                  <thead>
+                    <tr><th>Series</th><th>FRED ID</th><th>Raw Value</th><th>Release Date</th></tr>
+                  </thead>
+                  <tbody id="liqTableBody">
+                    <tr><td colspan="4" class="text-[#667080]">Awaiting first GitHub Actions run of upgraded update_data.py (WALCL, WTREGEN, RRPONTSYD, SOFR, EFFR, IORB, DGS2, DFII10, T10Y2Y, T10Y3M, BAMLH0A0HYM2, NFCI).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- RIGHT: YIELD CURVE + SNAPSHOT INFO -->
@@ -1058,6 +1099,79 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- CROSS-VENUE DERIVATIVES & OPTIONS SURFACE (OKX · DERIBIT) -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// CROSS-VENUE DERIVATIVES &amp; OPTIONS SURFACE (OKX · DERIBIT RAW)</span>
+          <span id="derivStamp" class="text-[#9aa4b2]">AWAITING AUTO-SYNC</span>
+        </div>
+        <div class="scroll-x">
+          <table class="t-table tabular-nums text-[11px]">
+            <thead>
+              <tr><th>Asset</th><th>Venue</th><th>OI ($M)</th><th>8h Funding</th><th>Ann. Funding</th><th>Basis (bps)</th><th>30d DVOL</th><th>Opt P/C OI</th><th>Event Time (UTC)</th></tr>
+            </thead>
+            <tbody id="derivTableBody">
+              <tr><td colspan="9" class="text-[#667080]">Awaiting first GitHub Actions run of upgraded update_data.py (free public OKX &amp; Deribit APIs — zero API key required).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- L2 ORDER BOOK DEPTH & SLIPPAGE IMPACT ($100M AUM TICKETS) -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// L2 ORDER BOOK DEPTH &amp; SLIPPAGE IMPACT ($100M AUM TICKETS · OKX 200 LVLS)</span>
+          <span id="depthStamp" class="text-[#9aa4b2]">AWAITING AUTO-SYNC</span>
+        </div>
+        <div class="scroll-x">
+          <table class="t-table tabular-nums text-[11px]">
+            <thead>
+              <tr><th>Pair</th><th>Mid ($)</th><th>Spread (bps)</th><th>Bid ±0.5% ($M)</th><th>Ask ±0.5% ($M)</th><th>Bid ±1.0% ($M)</th><th>Ask ±1.0% ($M)</th><th>$500K Slip</th><th>$2M Slip</th><th>$5M Slip</th><th>Event Time</th></tr>
+            </thead>
+            <tbody id="depthTableBody">
+              <tr><td colspan="11" class="text-[#667080]">Awaiting first auto-sync (raw order-book walk buy slippage in bps vs top-of-book).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STABLECOIN PEG MONITOR + FEED HEALTH AUDIT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-6 panel">
+          <div class="panel-hdr">
+            <span>// STABLECOIN PEG DEVIATION MONITOR</span>
+            <span id="stableStamp" class="text-[#9aa4b2]">WARN ≥15bps · DEPEG ≥25bps</span>
+          </div>
+          <div class="scroll-x">
+            <table class="t-table tabular-nums text-[11px]">
+              <thead>
+                <tr><th>Stable</th><th>Price ($)</th><th>Dev (bps)</th><th>Status</th><th>Event Time (UTC)</th></tr>
+              </thead>
+              <tbody id="stableTableBody">
+                <tr><td colspan="5" class="text-[#667080]">Awaiting first auto-sync (USDT, USDC, FDUSD, USDe via CoinGecko).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 panel">
+          <div class="panel-hdr">
+            <span>// FEED HEALTH AUDIT (EVENT vs INGEST TIME)</span>
+            <span class="text-[#9aa4b2]">STALE ≥2 MISSES</span>
+          </div>
+          <div class="scroll-x">
+            <table class="t-table tabular-nums text-[11px]">
+              <thead>
+                <tr><th>Feed</th><th>Status</th><th>Misses</th><th>Event Time</th><th>Last OK (UTC)</th></tr>
+              </thead>
+              <tbody id="healthTableBody">
+                <tr><td colspan="5" class="text-[#667080]">Awaiting first auto-sync.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -2151,6 +2265,144 @@
         if (sv && cr.solUsd) sv.textContent = "$" + cr.solUsd.toFixed(2);
         if (ss && cr.solUsd) ss.textContent = `24h: ${cr.sol24h >= 0 ? "+" : ""}${cr.sol24h}% · ETH $${Math.round(cr.ethUsd || 0).toLocaleString()}`;
         if (cs) cs.textContent = `LIVE: ${cr.updatedUtc || "AUTO"} (${cr.source || "CoinGecko"})`;
+      }
+
+      // Render FRED Dollar Liquidity & Funding Plumbing
+      if (payload.liquidity && payload.liquidity.series) {
+        const lq = payload.liquidity;
+        const sr = lq.series;
+        const lStamp = document.getElementById("liqStamp");
+        if (lStamp) lStamp.textContent = `INGEST: ${lq.ingestUtc || "LIVE"}`;
+        if (lq.netLiquidityT !== undefined) {
+          document.getElementById("liqNetVal").textContent = `$${Number(lq.netLiquidityT).toFixed(3)}T`;
+          document.getElementById("liqNetDate").textContent = lq.netLiquidityDates || "FRED raw";
+        }
+        if (lq.sofrMinusIorbBps !== undefined) {
+          const sp = Number(lq.sofrMinusIorbBps);
+          const el = document.getElementById("liqSofrSpread");
+          el.textContent = `${sp >= 0 ? "+" : ""}${sp.toFixed(1)} bps`;
+          el.className = "text-[15px] font-bold " + (Math.abs(sp) >= 10 ? "text-[#ff5b52]" : "text-[#00d26a]");
+          if (sr.sofr) document.getElementById("liqSofrDate").textContent = `SOFR ${sr.sofr.date}`;
+        }
+        if (sr.hy_oas) {
+          document.getElementById("liqHyOas").textContent = `${Number(sr.hy_oas.value).toFixed(2)}%`;
+          document.getElementById("liqHyDate").textContent = sr.hy_oas.date;
+        }
+        if (sr.dfii10) {
+          document.getElementById("liqReal10").textContent = `${Number(sr.dfii10.value).toFixed(2)}%`;
+          document.getElementById("liqRealDate").textContent = sr.dfii10.date;
+        }
+        const ltb = document.getElementById("liqTableBody");
+        if (ltb) {
+          ltb.innerHTML = Object.values(sr).map(s => `
+            <tr>
+              <td class="text-[#e8ecf1]">${s.label}</td>
+              <td class="text-[#38bdf8]">${s.id}</td>
+              <td class="font-bold text-[#f5c518]">${Number(s.value).toLocaleString(undefined, { maximumFractionDigits: 4 })}</td>
+              <td class="text-[#9aa4b2]">${s.date}</td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      // Render Cross-Venue Derivatives (OKX + Deribit)
+      const okxP = (payload.okxDerivs && payload.okxDerivs.perps) || {};
+      const derP = (payload.deribitDerivs && payload.deribitDerivs.perps) || {};
+      const derivRows = [];
+      ["BTC", "ETH", "SOL"].forEach(sym => {
+        if (okxP[sym] && okxP[sym].eventTimeUtc) {
+          const r = okxP[sym];
+          derivRows.push(`<tr>
+            <td class="font-bold text-[#e8ecf1]">${sym}</td>
+            <td class="text-[#38bdf8]">OKX SWAP</td>
+            <td>${r.oiUsdM !== undefined ? "$" + r.oiUsdM.toLocaleString() : "--"}</td>
+            <td class="${(r.funding8hPct || 0) >= 0 ? "text-[#00d26a]" : "text-[#ff5b52]"}">${r.funding8hPct !== undefined ? r.funding8hPct.toFixed(4) + "%" : "--"}</td>
+            <td>${r.fundingAnnPct !== undefined ? r.fundingAnnPct.toFixed(2) + "%" : "--"}</td>
+            <td>${r.basisBps !== undefined ? (r.basisBps >= 0 ? "+" : "") + r.basisBps.toFixed(1) : "--"}</td>
+            <td class="text-[#667080]">--</td>
+            <td class="text-[#667080]">--</td>
+            <td class="text-[#9aa4b2]">${r.eventTimeUtc}</td>
+          </tr>`);
+        }
+        if (derP[sym] && derP[sym].eventTimeUtc) {
+          const r = derP[sym];
+          derivRows.push(`<tr>
+            <td class="font-bold text-[#e8ecf1]">${sym}</td>
+            <td class="text-[#d8b4fe]">DERIBIT</td>
+            <td>${r.oiUsdM !== undefined ? "$" + r.oiUsdM.toLocaleString() : "--"}</td>
+            <td class="${(r.funding8hPct || 0) >= 0 ? "text-[#00d26a]" : "text-[#ff5b52]"}">${r.funding8hPct !== undefined ? r.funding8hPct.toFixed(4) + "%" : "--"}</td>
+            <td>${r.fundingAnnPct !== undefined ? r.fundingAnnPct.toFixed(2) + "%" : "--"}</td>
+            <td>${r.basisBps !== undefined ? (r.basisBps >= 0 ? "+" : "") + r.basisBps.toFixed(1) : "--"}</td>
+            <td class="text-[#d8b4fe]">${r.dvol30d !== undefined ? r.dvol30d.toFixed(2) + "%" : "--"}</td>
+            <td class="text-[#f5c518]">${r.optPutCallOi !== undefined ? r.optPutCallOi.toFixed(2) : "--"}</td>
+            <td class="text-[#9aa4b2]">${r.eventTimeUtc}</td>
+          </tr>`);
+        }
+      });
+      if (derivRows.length) {
+        const dtb = document.getElementById("derivTableBody");
+        const dst = document.getElementById("derivStamp");
+        if (dtb) dtb.innerHTML = derivRows.join("");
+        if (dst) dst.textContent = `INGEST: ${(payload.okxDerivs && payload.okxDerivs.ingestUtc) || (payload.deribitDerivs && payload.deribitDerivs.ingestUtc) || "LIVE"}`;
+      }
+
+      // Render L2 Order Book Depth & Slippage
+      if (payload.orderBookDepth && Array.isArray(payload.orderBookDepth.rows) && payload.orderBookDepth.rows.length) {
+        const btb = document.getElementById("depthTableBody");
+        const bst = document.getElementById("depthStamp");
+        const fmtS = v => v === null || v === undefined ? '<span class="text-[#ff5b52]">THIN</span>' : `${Number(v).toFixed(2)} bp`;
+        if (btb) {
+          btb.innerHTML = payload.orderBookDepth.rows.map(r => `
+            <tr>
+              <td class="font-bold text-[#e8ecf1]">${r.symbol}</td>
+              <td>$${Number(r.midPx).toLocaleString()}</td>
+              <td class="text-[#38bdf8]">${Number(r.spreadBps).toFixed(2)}</td>
+              <td class="text-[#00d26a]">${Number(r.bid05M).toFixed(2)}</td>
+              <td class="text-[#ff5b52]">${Number(r.ask05M).toFixed(2)}</td>
+              <td class="text-[#00d26a]">${Number(r.bid10M).toFixed(2)}</td>
+              <td class="text-[#ff5b52]">${Number(r.ask10M).toFixed(2)}</td>
+              <td>${fmtS(r.slip500kBps)}</td>
+              <td class="text-[#f5c518]">${fmtS(r.slip2mBps)}</td>
+              <td class="text-[#ff8c00]">${fmtS(r.slip5mBps)}</td>
+              <td class="text-[#9aa4b2]">${r.eventTimeUtc}</td>
+            </tr>
+          `).join("");
+        }
+        if (bst) bst.textContent = `INGEST: ${payload.orderBookDepth.ingestUtc || "LIVE"}`;
+      }
+
+      // Render Stablecoin Peg Monitor
+      if (payload.stablecoins && Array.isArray(payload.stablecoins.rows) && payload.stablecoins.rows.length) {
+        const stb = document.getElementById("stableTableBody");
+        if (stb) {
+          stb.innerHTML = payload.stablecoins.rows.map(s => {
+            const cls = s.status === "DEPEG" ? "badge-breach" : (s.status === "WARN" ? "badge-watch" : "badge-ok");
+            return `<tr>
+              <td class="font-bold text-[#e8ecf1]">${s.symbol}</td>
+              <td>$${Number(s.priceUsd).toFixed(4)}</td>
+              <td class="${Math.abs(s.devBps) >= 15 ? "text-[#ff5b52]" : "text-[#00d26a]"}">${s.devBps >= 0 ? "+" : ""}${Number(s.devBps).toFixed(1)}</td>
+              <td><span class="badge ${cls}">${s.status}</span></td>
+              <td class="text-[#9aa4b2]">${s.eventTimeUtc}</td>
+            </tr>`;
+          }).join("");
+        }
+      }
+
+      // Render Feed Health Audit
+      if (payload.feedHealth && typeof payload.feedHealth === "object") {
+        const htb = document.getElementById("healthTableBody");
+        if (htb) {
+          htb.innerHTML = Object.entries(payload.feedHealth).map(([k, h]) => {
+            const cls = h.status === "LIVE" ? "badge-ok" : (h.status === "STALE" ? "badge-breach" : "badge-watch");
+            return `<tr>
+              <td class="font-bold text-[#e8ecf1]">${k}</td>
+              <td><span class="badge ${cls}">${h.status}</span></td>
+              <td>${h.missCount || 0}</td>
+              <td class="text-[#9aa4b2]">${h.eventTime || "--"}</td>
+              <td class="text-[#9aa4b2]">${h.lastSuccessUtc || "--"}</td>
+            </tr>`;
+          }).join("");
+        }
       }
       refreshAll();
 
