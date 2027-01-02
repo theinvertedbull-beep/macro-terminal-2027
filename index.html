@@ -1585,7 +1585,6 @@
           state.timestamp = "CUSTOM EDITED (" + new Date().toLocaleDateString() + ")";
           saveState();
           refreshAll();
-      try { renderBloombergCharts(payload); } catch (e) {}
           showToast(`UPDATED ${k.toUpperCase()} → ${nv}`);
         }
       });
@@ -2475,7 +2474,9 @@
           }).join("");
         }
       }
+      window.lastAutoPayload = payload;
       refreshAll();
+      try { renderBloombergCharts(payload); } catch (e) {}
 
       if (Array.isArray(payload.headlines) && payload.headlines.length) {
         state.headlines = payload.headlines;
