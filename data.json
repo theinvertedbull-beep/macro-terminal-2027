@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 02, 2027 09:36 UTC)",
-  "updatedAtUtc": "2027-01-02T09:36:13.086132Z",
+  "timestamp": "LIVE AUTO (Jan 02, 2027 09:41 UTC)",
+  "updatedAtUtc": "2027-01-02T09:41:08.417522Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,39 +43,63 @@
   "headlines": [
     {
       "tag": "MACRO",
-      "title": "North Korean economy supported by Russia and China ties, but gains are uneven",
-      "link": "https://www.investing.com/news/economy-news/north-korean-economy-supported-by-russia-and-china-ties-but-gains-are-uneven-5109729",
-      "pubDate": "2027-01-02 09:18:24"
+      "title": "Energy bills rise for millions as price cap jumps by 26%",
+      "link": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Fri, 01 Jan 2027 10:43"
     },
     {
       "tag": "MACRO",
-      "title": "Binance Wallet suspends crypto relay services after security incident",
-      "link": "https://www.investing.com/news/economy-news/binance-wallet-suspends-crypto-relay-services-after-security-incident-5109676",
-      "pubDate": "2027-01-01 12:00:54"
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "link": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Fri, 01 Jan 2027 04:10"
     },
     {
       "tag": "MACRO",
-      "title": "US raises tariff on Canadian autos, intensifying trade war",
-      "link": "https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303",
-      "pubDate": "2027-01-01 09:48:36"
+      "title": "Why has the US banned Chinese cars?",
+      "link": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Thu, 31 Dec 2026 15:16"
     },
     {
       "tag": "MACRO",
-      "title": "China vows countermeasures over U.S. car ban",
-      "link": "https://www.investing.com/news/economy-news/china-vows-countermeasures-over-us-car-ban-5109641",
-      "pubDate": "2027-01-01 08:18:42"
+      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+      "link": "https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Thu, 31 Dec 2026 12:06"
     },
     {
       "tag": "MACRO",
-      "title": "New Trump consumer watchdog chief rescinds plan to cut agency staff, email says",
-      "link": "https://www.investing.com/news/economy-news/new-trump-consumer-watchdog-rescinds-plan-to-slash-agency-workforce-email-says-5109068",
-      "pubDate": "2027-01-01 02:48:24"
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "link": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Thu, 31 Dec 2026 07:20"
     },
     {
       "tag": "MACRO",
-      "title": "US stocks stumble to end 2026, down for fourth straight day",
-      "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
-      "pubDate": "2027-01-01 00:48:24"
+      "title": "China's factory activity contracts for a third straight month",
+      "link": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+      "pubDate": "Thu, 31 Dec 2026 02:42"
+    },
+    {
+      "tag": "MACRO",
+      "title": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
+      "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+      "pubDate": "Mon, 28 Dec 2026 03:51"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Core inflation accelerated to a three-year high, Fed\u2019s preferred measure shows",
+      "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+      "pubDate": "Wed, 23 Dec 2026 15:16"
+    },
+    {
+      "tag": "MACRO",
+      "title": "Japan\u2019s megabanks are betting billions on India\u2019s credit boom",
+      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+      "pubDate": "Mon, 28 Dec 2026 02:01"
+    },
+    {
+      "tag": "MACRO",
+      "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+      "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+      "pubDate": "Tue, 22 Dec 2026 02:48"
     },
     {
       "tag": "ENERGY",
@@ -108,10 +132,22 @@
       "pubDate": "Thu, 31 Dec 2026 18:00"
     },
     {
-      "tag": "ENERGY",
-      "title": "Trump\u2019s Proposed 50% Tariffs Threaten North America\u2019s Auto Industry",
-      "link": "https://oilprice.com/Energy/Energy-General/Trumps-Proposed-50-Tariffs-Threaten-North-Americas-Auto-Industry.html",
-      "pubDate": "Thu, 31 Dec 2026 16:00"
+      "tag": "CYBER",
+      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "link": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "pubDate": "Sat, 02 Jan 2027 07:22"
+    },
+    {
+      "tag": "CYBER",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "link": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "pubDate": "Fri, 01 Jan 2027 17:00"
+    },
+    {
+      "tag": "CYBER",
+      "title": "ProjectDiscovery\u2019s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "link": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "pubDate": "Fri, 01 Jan 2027 16:50"
     }
   ]
 }
