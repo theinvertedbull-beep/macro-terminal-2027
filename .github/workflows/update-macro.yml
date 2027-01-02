@@ -24,15 +24,75 @@ jobs:
       - name: Run data updater
         run: python3 update_data.py
 
-      - name: Send phone push alert if real changes occurred (ntfy.sh)
+      - name: Send Bark iPhone Push Alert (APNs — works in China, no phone number)
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BARK_KEY: ${{ secrets.BARK_KEY }}
         run: |
-          if [ -n "$NTFY_TOPIC" ] && [ -s last_diff.txt ]; then
-            echo "Sending ntfy push notification..."
-            curl -fsS -H "Title: MACRO-2027 Change Alert" -H "Tags: chart_with_upwards_trend" --data-binary @last_diff.txt "https://ntfy.sh/$NTFY_TOPIC"
+          if [ -n "$BARK_KEY" ] && [ -s last_diff.txt ]; then
+            echo "Sending Bark push alert to iPhone..."
+            python3 - << 'EOF'
+          import json, os, urllib.request
+
+          key = os.environ["BARK_KEY"].strip().rstrip("/")
+          if "/" in key:
+              key = key.split("/")[-1]
+          diff = open("last_diff.txt", "r", encoding="utf-8").read().strip()
+
+          payload = json.dumps({
+              "title": "MACRO-2027 Alert",
+              "body": diff[:400],
+              "group": "macro-2027",
+              "url": "https://theinvertedbull-beep.github.io/macro-terminal-2027/",
+              "sound": "minuet",
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              f"https://api.day.app/{key}",
+              data=payload,
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print("Bark status:", resp.status, resp.read().decode("utf-8", errors="replace"))
+          EOF
           else
-            echo "No changes (or NTFY_TOPIC not set) — staying silent."
+            echo "No changes (or BARK_KEY secret not set) — skipping Bark."
+          fi
+
+      - name: Send Email alert if real changes occurred (optional backup)
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+        run: |
+          if [ -n "$SMTP_USER" ] && [ -n "$SMTP_PASS" ] && [ -n "$ALERT_EMAIL_TO" ] && [ -s last_diff.txt ]; then
+            echo "Sending email alert..."
+            python3 - << 'EOF'
+          import os, smtplib
+          from email.message import EmailMessage
+
+          host = os.environ.get("SMTP_HOST") or "smtp.gmail.com"
+          port = int(os.environ.get("SMTP_PORT") or "465")
+          user = os.environ["SMTP_USER"]
+          pw = os.environ["SMTP_PASS"]
+          to_addr = os.environ["ALERT_EMAIL_TO"]
+          diff = open("last_diff.txt", "r", encoding="utf-8").read().strip()
+
+          msg = EmailMessage()
+          msg["Subject"] = "MACRO-2027 Change Alert"
+          msg["From"] = user
+          msg["To"] = to_addr
+          msg.set_content(f"New changes detected on your MACRO-2027 terminal:\n\n{diff}\n\nOpen: https://theinvertedbull-beep.github.io/macro-terminal-2027/")
+
+          with smtplib.SMTP_SSL(host, port, timeout=15) as s:
+              s.login(user, pw)
+              s.send_message(msg)
+          print("Email sent.")
+          EOF
+          else
+            echo "No changes (or SMTP secrets not set) — skipping email."
           fi
 
       - name: Commit updated data.json if changed
