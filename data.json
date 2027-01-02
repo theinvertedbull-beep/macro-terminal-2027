@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 02, 2027 12:05 UTC)",
-  "updatedAtUtc": "2027-01-02T12:05:18.598265Z",
+  "timestamp": "LIVE AUTO (Jan 02, 2027 12:33 UTC)",
+  "updatedAtUtc": "2027-01-02T12:33:22.418379Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -252,17 +252,17 @@
         "date": "2026-12-25"
       }
     },
-    "ingestUtc": "2027-01-02 12:05 UTC"
+    "ingestUtc": "2027-01-02 12:33 UTC"
   },
   "crypto": {
-    "btcUsd": 47110,
-    "btc24h": -4.74,
-    "ethUsd": 1530.32,
-    "eth24h": -5.13,
-    "solUsd": 57.57,
-    "sol24h": -5.14,
-    "updatedUtc": "2027-01-02 12:05 UTC",
-    "eventTimeUtc": "2027-01-02 12:05 UTC",
+    "btcUsd": 47000,
+    "btc24h": -4.86,
+    "ethUsd": 1530.11,
+    "eth24h": -5.19,
+    "solUsd": 57.55,
+    "sol24h": -5.18,
+    "updatedUtc": "2027-01-02 12:33 UTC",
+    "eventTimeUtc": "2027-01-02 12:33 UTC",
     "source": "CoinGecko Free API"
   },
   "stablecoins": {
@@ -271,36 +271,36 @@
         "symbol": "USDT",
         "priceUsd": 0.9993,
         "devBps": -7.2,
-        "chg24h": 0.018,
-        "eventTimeUtc": "2027-01-02 12:04 UTC",
+        "chg24h": 0.014,
+        "eventTimeUtc": "2027-01-02 12:33 UTC",
         "status": "OK"
       },
       {
         "symbol": "USDC",
-        "priceUsd": 0.9998,
-        "devBps": -2.2,
-        "chg24h": 0.007,
-        "eventTimeUtc": "2027-01-02 12:05 UTC",
+        "priceUsd": 0.9997,
+        "devBps": -2.6,
+        "chg24h": 0.001,
+        "eventTimeUtc": "2027-01-02 12:33 UTC",
         "status": "OK"
       },
       {
         "symbol": "FDUSD",
         "priceUsd": 0.9928,
-        "devBps": -72.1,
-        "chg24h": -0.209,
-        "eventTimeUtc": "2027-01-02 12:04 UTC",
+        "devBps": -72.2,
+        "chg24h": -0.2,
+        "eventTimeUtc": "2027-01-02 12:33 UTC",
         "status": "DEPEG"
       },
       {
         "symbol": "USDe",
         "priceUsd": 0.9995,
-        "devBps": -4.8,
-        "chg24h": 0.015,
-        "eventTimeUtc": "2027-01-02 12:04 UTC",
+        "devBps": -5.3,
+        "chg24h": 0.006,
+        "eventTimeUtc": "2027-01-02 12:33 UTC",
         "status": "OK"
       }
     ],
-    "ingestUtc": "2027-01-02 12:05 UTC",
+    "ingestUtc": "2027-01-02 12:33 UTC",
     "source": "CoinGecko Free API"
   },
   "okxDerivs": {
@@ -309,40 +309,40 @@
         "symbol": "BTC",
         "instId": "BTC-USDT-SWAP",
         "funding8hPct": 0.0007,
-        "fundingAnnPct": 0.82,
+        "fundingAnnPct": 0.8,
         "eventTimeUtc": "2027-01-02 16:00 UTC",
-        "oiUsdM": 1631.2,
-        "oiCcy": 34622.4,
-        "markPx": 47106.7,
-        "indexPx": 47130.5,
-        "basisBps": -5.0
+        "oiUsdM": 1626.6,
+        "oiCcy": 34584.4,
+        "markPx": 47037.2,
+        "indexPx": 47057.0,
+        "basisBps": -4.2
       },
       "ETH": {
         "symbol": "ETH",
         "instId": "ETH-USDT-SWAP",
-        "funding8hPct": -0.0027,
-        "fundingAnnPct": -2.96,
+        "funding8hPct": -0.0033,
+        "fundingAnnPct": -3.62,
         "eventTimeUtc": "2027-01-02 16:00 UTC",
-        "oiUsdM": 1052.4,
-        "oiCcy": 687219.3,
-        "markPx": 1531.18,
-        "indexPx": 1532.08,
-        "basisBps": -5.9
+        "oiUsdM": 1047.8,
+        "oiCcy": 684573.7,
+        "markPx": 1530.6,
+        "indexPx": 1531.49,
+        "basisBps": -5.8
       },
       "SOL": {
         "symbol": "SOL",
         "instId": "SOL-USDT-SWAP",
-        "funding8hPct": -0.0083,
-        "fundingAnnPct": -9.14,
+        "funding8hPct": -0.008,
+        "fundingAnnPct": -8.73,
         "eventTimeUtc": "2027-01-02 16:00 UTC",
-        "oiUsdM": 184.6,
-        "oiCcy": 3208169.6,
-        "markPx": 57.54,
-        "indexPx": 57.58,
+        "oiUsdM": 185.2,
+        "oiCcy": 3217925.6,
+        "markPx": 57.53,
+        "indexPx": 57.57,
         "basisBps": -6.9
       }
     },
-    "ingestUtc": "2027-01-02 12:05 UTC",
+    "ingestUtc": "2027-01-02 12:33 UTC",
     "source": "OKX Public API"
   },
   "orderBookDepth": {
@@ -350,47 +350,47 @@
       {
         "symbol": "BTC",
         "venue": "OKX SWAP",
-        "midPx": 47107.15,
+        "midPx": 47037.15,
         "spreadBps": 0.02,
-        "bid05M": 2.58,
-        "ask05M": 2.77,
-        "bid10M": 2.58,
-        "ask10M": 2.77,
-        "slip500kBps": 0.14,
-        "slip2mBps": 1.47,
+        "bid05M": 2.46,
+        "ask05M": 2.4,
+        "bid10M": 2.46,
+        "ask10M": 2.4,
+        "slip500kBps": 0.2,
+        "slip2mBps": 2.1,
         "slip5mBps": null,
-        "eventTimeUtc": "2027-01-02 12:05 UTC"
+        "eventTimeUtc": "2027-01-02 12:33 UTC"
       },
       {
         "symbol": "ETH",
         "venue": "OKX SWAP",
-        "midPx": 1531.2,
+        "midPx": 1530.59,
         "spreadBps": 0.07,
-        "bid05M": 6.54,
-        "ask05M": 6.72,
-        "bid10M": 6.54,
-        "ask10M": 6.72,
-        "slip500kBps": 0.02,
-        "slip2mBps": 1.56,
-        "slip5mBps": 4.8,
-        "eventTimeUtc": "2027-01-02 12:05 UTC"
+        "bid05M": 5.63,
+        "ask05M": 5.02,
+        "bid10M": 5.63,
+        "ask10M": 5.02,
+        "slip500kBps": 0.52,
+        "slip2mBps": 2.62,
+        "slip5mBps": 6.54,
+        "eventTimeUtc": "2027-01-02 12:33 UTC"
       },
       {
         "symbol": "SOL",
         "venue": "OKX SWAP",
-        "midPx": 57.55,
+        "midPx": 57.53,
         "spreadBps": 1.74,
-        "bid05M": 4.11,
-        "ask05M": 5.16,
-        "bid10M": 8.66,
-        "ask10M": 7.37,
-        "slip500kBps": 0.49,
-        "slip2mBps": 6.26,
-        "slip5mBps": 19.6,
-        "eventTimeUtc": "2027-01-02 12:05 UTC"
+        "bid05M": 4.56,
+        "ask05M": 4.46,
+        "bid10M": 8.9,
+        "ask10M": 8.4,
+        "slip500kBps": 1.65,
+        "slip2mBps": 8.11,
+        "slip5mBps": 25.25,
+        "eventTimeUtc": "2027-01-02 12:33 UTC"
       }
     ],
-    "ingestUtc": "2027-01-02 12:05 UTC",
+    "ingestUtc": "2027-01-02 12:33 UTC",
     "source": "OKX L2 Book (200 lvls)"
   },
   "deribitDerivs": {
@@ -398,30 +398,30 @@
       "BTC": {
         "symbol": "BTC",
         "instName": "BTC-PERPETUAL",
-        "oiUsdM": 559.9,
+        "oiUsdM": 558.8,
         "funding8hPct": 0.0,
         "fundingAnnPct": 0.0,
-        "markPx": 47080.0,
-        "indexPx": 47076.38,
-        "basisBps": 0.8,
-        "eventTimeUtc": "2027-01-02 12:05 UTC",
-        "dvol30d": 62.06,
+        "markPx": 47007.85,
+        "indexPx": 47002.97,
+        "basisBps": 1.0,
+        "eventTimeUtc": "2027-01-02 12:33 UTC",
+        "dvol30d": 62.24,
         "optPutCallOi": 0.78,
-        "optTotalOiCcy": 328333.7
+        "optTotalOiCcy": 328661.0
       },
       "ETH": {
         "symbol": "ETH",
         "instName": "ETH-PERPETUAL",
-        "oiUsdM": 176.0,
+        "oiUsdM": 176.1,
         "funding8hPct": 0.0,
         "fundingAnnPct": 0.0,
-        "markPx": 1529.98,
-        "indexPx": 1530.24,
-        "basisBps": -1.7,
-        "eventTimeUtc": "2027-01-02 12:05 UTC",
-        "dvol30d": 66.22,
+        "markPx": 1529.57,
+        "indexPx": 1529.64,
+        "basisBps": -0.5,
+        "eventTimeUtc": "2027-01-02 12:33 UTC",
+        "dvol30d": 66.25,
         "optPutCallOi": 0.81,
-        "optTotalOiCcy": 1189773.0
+        "optTotalOiCcy": 1189942.0
       },
       "SOL": {
         "symbol": "SOL",
@@ -429,56 +429,56 @@
         "oiUsdM": 0.4,
         "funding8hPct": 0.0,
         "fundingAnnPct": 0.0,
-        "markPx": 57.52,
-        "indexPx": 57.53,
-        "basisBps": -2.1,
-        "eventTimeUtc": "2027-01-02 12:05 UTC"
+        "markPx": 57.51,
+        "indexPx": 57.52,
+        "basisBps": -0.9,
+        "eventTimeUtc": "2027-01-02 12:33 UTC"
       }
     },
-    "ingestUtc": "2027-01-02 12:05 UTC",
+    "ingestUtc": "2027-01-02 12:33 UTC",
     "source": "Deribit Public API"
   },
   "feedHealth": {
     "fred_core": {
       "status": "LIVE",
       "missCount": 0,
-      "lastSuccessUtc": "2027-01-02 12:05 UTC",
-      "eventTime": "2027-01-02 12:05 UTC",
+      "lastSuccessUtc": "2027-01-02 12:33 UTC",
+      "eventTime": "2027-01-02 12:33 UTC",
       "detail": "5/5 series"
     },
     "fred_liquidity": {
       "status": "LIVE",
       "missCount": 0,
-      "lastSuccessUtc": "2027-01-02 12:05 UTC",
+      "lastSuccessUtc": "2027-01-02 12:33 UTC",
       "eventTime": "2027-01-04",
       "detail": "12/12 series"
     },
     "coingecko": {
       "status": "LIVE",
       "missCount": 0,
-      "lastSuccessUtc": "2027-01-02 12:05 UTC",
-      "eventTime": "2027-01-02 12:05 UTC",
+      "lastSuccessUtc": "2027-01-02 12:33 UTC",
+      "eventTime": "2027-01-02 12:33 UTC",
       "detail": "BTC/ETH/SOL + 4 stables"
     },
     "okx_public": {
       "status": "LIVE",
       "missCount": 0,
-      "lastSuccessUtc": "2027-01-02 12:05 UTC",
+      "lastSuccessUtc": "2027-01-02 12:33 UTC",
       "eventTime": "2027-01-02 16:00 UTC",
       "detail": "3/3 perps \u00b7 3 books"
     },
     "deribit_public": {
       "status": "LIVE",
       "missCount": 0,
-      "lastSuccessUtc": "2027-01-02 12:05 UTC",
-      "eventTime": "2027-01-02 12:05 UTC",
+      "lastSuccessUtc": "2027-01-02 12:33 UTC",
+      "eventTime": "2027-01-02 12:33 UTC",
       "detail": "3/3 perps + DVOL/P-C"
     },
     "rss_feeds": {
       "status": "LIVE",
       "missCount": 0,
-      "lastSuccessUtc": "2027-01-02 12:05 UTC",
-      "eventTime": "2027-01-02 12:05 UTC",
+      "lastSuccessUtc": "2027-01-02 12:33 UTC",
+      "eventTime": "2027-01-02 12:33 UTC",
       "detail": "5/5 feeds"
     }
   }
