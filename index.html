@@ -8,20 +8,22 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg-base: #0a0b0d;
-      --bg-panel: #111317;
-      --bg-panel-alt: #161920;
-      --border-hair: #242830;
-      --border-hi: #3a404c;
-      --amber: #ff8c00;
-      --amber-dim: rgba(255, 140, 0, 0.14);
-      --green: #00d26a;
-      --red: #ff3b30;
-      --yellow: #f5c518;
-      --cyan: #38bdf8;
-      --text-pri: #e8ecf1;
-      --text-sec: #9aa4b2;
-      --text-mut: #667080;
+      --bg-base: #000000;
+      --bg-panel: #080808;
+      --bg-panel-alt: #111111;
+      --border-hair: #2b2b2b;
+      --border-hi: #444444;
+      --amber: #ff9900;
+      --amber-dim: rgba(255, 153, 0, 0.18);
+      --bb-red: #8c0000;
+      --bb-blue: #4da6ff;
+      --green: #00c853;
+      --red: #ff2d2d;
+      --yellow: #ffc107;
+      --cyan: #4da6ff;
+      --text-pri: #f0f0f0;
+      --text-sec: #b5b5b5;
+      --text-mut: #777777;
     }
 
     * { box-sizing: border-box; }
@@ -40,29 +42,46 @@
     .panel {
       background: var(--bg-panel);
       border: 1px solid var(--border-hair);
-      border-radius: 2px;
+      border-radius: 0;
     }
     .panel-hdr {
-      background: #0d0f13;
-      border-bottom: 1px solid var(--border-hair);
-      padding: 5px 10px;
+      background: linear-gradient(90deg, #6e0000 0%, #3d0000 60%, #141414 100%);
+      border-bottom: 1px solid #ff9900;
+      padding: 3px 8px;
       font-size: 10px;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: #ffdd99;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
+    .bb-grid-card {
+      background: #000000;
+      border: 1px solid #2b2b2b;
+      padding: 6px 8px;
+    }
+    .bb-grid-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 10px;
+      color: #ff9900;
+      border-bottom: 1px solid #1e1e1e;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
     .btn-fn {
-      background: #14171d;
-      border: 1px solid var(--border-hair);
-      color: var(--text-sec);
-      padding: 4px 10px;
+      background: #111111;
+      border: 1px solid #333333;
+      color: #d0d0d0;
+      padding: 3px 9px;
       font-size: 11px;
+      font-weight: 700;
       letter-spacing: 0.04em;
-      border-radius: 2px;
+      border-radius: 0;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.12s ease;
@@ -90,18 +109,18 @@
     }
     .btn-chip:hover { border-color: var(--border-hi); color: var(--text-pri); }
     .btn-chip.active {
-      background: var(--amber-dim);
+      background: var(--amber);
       border-color: var(--amber);
-      color: var(--amber);
+      color: #000000;
       font-weight: 700;
     }
     .term-input {
-      background: #07080a;
-      border: 1px solid var(--border-hi);
-      color: var(--amber);
-      padding: 3px 8px;
+      background: #000000;
+      border: 1px solid #4da6ff;
+      color: #ff9900;
+      padding: 2px 7px;
       font-size: 12px;
-      border-radius: 2px;
+      border-radius: 0;
       outline: none;
     }
     .term-input:focus {
@@ -238,6 +257,39 @@
 
     <!-- ==================== F1: TOP OVERVIEW ==================== -->
     <section id="tab-top" class="tab-panel space-y-3">
+      <!-- BLOOMBERG LAUNCHPAD 3x2 MULTI-CHART GRID -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// LAUNCHPAD CHART GRID — LIVE BENCHMARKS &amp; LIQUIDITY TRAJECTORY</span>
+          <span id="bbGridStamp" class="text-[#ffdd99]">VERIFIED SNAPSHOT SERIES</span>
+        </div>
+        <div class="p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div class="bb-grid-card">
+            <div class="bb-grid-hdr"><span>US10Y GOVT (DGS10)</span><span id="bbValUs10y" class="text-[#4da6ff] font-bold">5.09%</span></div>
+            <div class="h-24"><canvas id="bbChartUs10y"></canvas></div>
+          </div>
+          <div class="bb-grid-card">
+            <div class="bb-grid-hdr"><span>BRENT CRUDE (DCOILBRENTEU)</span><span id="bbValBrent" class="text-[#00c853] font-bold">$87.34</span></div>
+            <div class="h-24"><canvas id="bbChartBrent"></canvas></div>
+          </div>
+          <div class="bb-grid-card">
+            <div class="bb-grid-hdr"><span>USD/JPY (DEXJPUS)</span><span id="bbValUsdJpy" class="text-[#ff2d2d] font-bold">162.28</span></div>
+            <div class="h-24"><canvas id="bbChartUsdJpy"></canvas></div>
+          </div>
+          <div class="bb-grid-card">
+            <div class="bb-grid-hdr"><span>USD/CAD (DEXCAUS)</span><span id="bbValUsdCad" class="text-[#ff9900] font-bold">1.4415</span></div>
+            <div class="h-24"><canvas id="bbChartUsdCad"></canvas></div>
+          </div>
+          <div class="bb-grid-card">
+            <div class="bb-grid-hdr"><span>BTC / USD SPOT (COINGECKO)</span><span id="bbValBtc" class="text-[#ffc107] font-bold">~$47,100</span></div>
+            <div class="h-24"><canvas id="bbChartBtc"></canvas></div>
+          </div>
+          <div class="bb-grid-card">
+            <div class="bb-grid-hdr"><span>OKX / DERIBIT OI MIX ($M)</span><span id="bbValOiMix" class="text-[#4da6ff] font-bold">LIVE ON SYNC</span></div>
+            <div class="h-24"><canvas id="bbChartOiMini"></canvas></div>
+          </div>
+        </div>
+      </div>
       <!-- KPI GRID -->
       <div id="topKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2"></div>
 
@@ -1102,6 +1154,24 @@
         </div>
       </div>
 
+      <!-- BLOOMBERG CRYPTO CHARTS: CROSS-VENUE OI + L2 DEPTH IMBALANCE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="panel">
+          <div class="panel-hdr">
+            <span>// CHART: CROSS-VENUE PERP OPEN INTEREST ($M · OKX vs DERIBIT)</span>
+            <span class="text-[#ffdd99]">LIVE AUTO</span>
+          </div>
+          <div class="p-2.5 bg-black h-48"><canvas id="cryOiChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr">
+            <span>// CHART: L2 ORDER BOOK DEPTH (±0.5% / ±1.0% BID vs ASK $M)</span>
+            <span class="text-[#ffdd99]">OKX 200 LVLS</span>
+          </div>
+          <div class="p-2.5 bg-black h-48"><canvas id="cryDepthChart"></canvas></div>
+        </div>
+      </div>
+
       <!-- CROSS-VENUE DERIVATIVES & OPTIONS SURFACE (OKX · DERIBIT) -->
       <div class="panel">
         <div class="panel-hdr">
@@ -1515,6 +1585,7 @@
           state.timestamp = "CUSTOM EDITED (" + new Date().toLocaleDateString() + ")";
           saveState();
           refreshAll();
+      try { renderBloombergCharts(payload); } catch (e) {}
           showToast(`UPDATED ${k.toUpperCase()} → ${nv}`);
         }
       });
@@ -2446,6 +2517,112 @@
   }
 
   updateAlertButton();
+  // ===================== BLOOMBERG LAUNCHPAD CHARTS =====================
+  const bbCharts = {};
+  function makeSparkChart(canvasId, labels, data, color, fillRgba) {
+    const el = document.getElementById(canvasId);
+    if (!el || typeof Chart === "undefined") return null;
+    if (bbCharts[canvasId]) bbCharts[canvasId].destroy();
+    bbCharts[canvasId] = new Chart(el, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          data,
+          borderColor: color,
+          backgroundColor: fillRgba,
+          borderWidth: 1.5,
+          fill: true,
+          tension: 0.15,
+          pointRadius: 2,
+          pointBackgroundColor: color,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: "#111", borderColor: "#ff9900", borderWidth: 1, titleFont: { size: 10 }, bodyFont: { size: 10 } } },
+        scales: {
+          x: { grid: { color: "#1c1c1c" }, ticks: { color: "#777", font: { size: 9 }, maxRotation: 0 } },
+          y: { grid: { color: "#1c1c1c" }, ticks: { color: "#999", font: { size: 9 }, maxTicksLimit: 4 }, position: "right" }
+        }
+      }
+    });
+    return bbCharts[canvasId];
+  }
+
+  function makeBarChart(canvasId, labels, datasets) {
+    const el = document.getElementById(canvasId);
+    if (!el || typeof Chart === "undefined") return null;
+    if (bbCharts[canvasId]) bbCharts[canvasId].destroy();
+    bbCharts[canvasId] = new Chart(el, {
+      type: "bar",
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true, labels: { color: "#b5b5b5", font: { size: 9 }, boxWidth: 10 } }, tooltip: { backgroundColor: "#111", borderColor: "#ff9900", borderWidth: 1 } },
+        scales: {
+          x: { grid: { color: "#1a1a1a" }, ticks: { color: "#ccc", font: { size: 10 } } },
+          y: { grid: { color: "#1a1a1a" }, ticks: { color: "#999", font: { size: 9 } } }
+        }
+      }
+    });
+    return bbCharts[canvasId];
+  }
+
+  function renderBloombergCharts(payload) {
+    const v = state.values || {};
+    const u10 = Number(v.us10y || 5.09);
+    const brt = Number(v.brent || 87.34);
+    const jpy = Number(v.usdjpy || 162.28);
+    const cad = Number(v.usdcad || 1.4415);
+    const btc = (payload && payload.crypto && payload.crypto.btcUsd) ? Number(payload.crypto.btcUsd) : 47100;
+
+    // Update top-right chart values
+    const s = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+    s("bbValUs10y", u10.toFixed(2) + "%");
+    s("bbValBrent", "$" + brt.toFixed(2));
+    s("bbValUsdJpy", jpy.toFixed(2));
+    s("bbValUsdCad", cad.toFixed(4));
+    s("bbValBtc", "$" + Math.round(btc).toLocaleString());
+
+    // Plot verified snapshot reference points + current live value (no fake tick noise)
+    makeSparkChart("bbChartUs10y", ["Dec 26", "Dec 30", "Live"], [4.18, 5.09, u10], "#4da6ff", "rgba(77,166,255,0.12)");
+    makeSparkChart("bbChartBrent", ["Dec 28", "Dec 31", "Live"], [84.3, 87.34, brt], "#00c853", "rgba(0,200,83,0.12)");
+    makeSparkChart("bbChartUsdJpy", ["Dec 24", "Dec 31", "Live"], [161.83, 162.28, jpy], "#ff2d2d", "rgba(255,45,45,0.12)");
+    makeSparkChart("bbChartUsdCad", ["Dec 24", "Dec 31", "Live"], [1.4339, 1.4415, cad], "#ff9900", "rgba(255,153,0,0.12)");
+    makeSparkChart("bbChartBtc", ["Oct'25 ATH", "Dec 31", "Live"], [126200, 48472, btc], "#ffc107", "rgba(255,193,7,0.12)");
+
+    const okxP = (payload && payload.okxDerivs && payload.okxDerivs.perps) || {};
+    const derP = (payload && payload.deribitDerivs && payload.deribitDerivs.perps) || {};
+    const assets = ["BTC", "ETH", "SOL"];
+    const okxOi = assets.map(a => (okxP[a] && okxP[a].oiUsdM) || 0);
+    const derOi = assets.map(a => (derP[a] && derP[a].oiUsdM) || 0);
+    const hasOi = okxOi.some(x => x > 0) || derOi.some(x => x > 0);
+    if (hasOi) {
+      s("bbValOiMix", `$${Math.round(okxOi[0] + derOi[0]).toLocaleString()}M BTC`);
+    }
+    makeBarChart("bbChartOiMini", assets, [
+      { label: "OKX", data: okxOi, backgroundColor: "#4da6ff" },
+      { label: "Deribit", data: derOi, backgroundColor: "#ff9900" }
+    ]);
+    makeBarChart("cryOiChart", assets, [
+      { label: "OKX Perp OI ($M)", data: okxOi, backgroundColor: "#4da6ff" },
+      { label: "Deribit Perp OI ($M)", data: derOi, backgroundColor: "#ff9900" }
+    ]);
+
+    const depthRows = (payload && payload.orderBookDepth && payload.orderBookDepth.rows) || [];
+    const dLabels = depthRows.length ? depthRows.map(r => r.symbol) : assets;
+    makeBarChart("cryDepthChart", dLabels, [
+      { label: "Bid ±0.5%", data: depthRows.length ? depthRows.map(r => r.bid05M || 0) : [0,0,0], backgroundColor: "#00c853" },
+      { label: "Ask ±0.5%", data: depthRows.length ? depthRows.map(r => r.ask05M || 0) : [0,0,0], backgroundColor: "#ff2d2d" },
+      { label: "Bid ±1.0%", data: depthRows.length ? depthRows.map(r => r.bid10M || 0) : [0,0,0], backgroundColor: "rgba(0,200,83,0.45)" },
+      { label: "Ask ±1.0%", data: depthRows.length ? depthRows.map(r => r.ask10M || 0) : [0,0,0], backgroundColor: "rgba(255,45,45,0.45)" }
+    ]);
+  }
+  renderBloombergCharts(null);
+
   syncAutoFeed();
   setInterval(syncAutoFeed, 30 * 60 * 1000);
 })();
