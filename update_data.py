@@ -29,7 +29,8 @@ FRED_SERIES = {
 }
 
 RSS_FEEDS = [
-    ("MACRO", "https://www.investing.com/rss/news_14.rss"),
+    ("MACRO", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+    ("MACRO", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
     ("ENERGY", "https://oilprice.com/rss/main"),
     ("CYBER", "https://feeds.feedburner.com/TheHackersNews"),
 ]
@@ -99,7 +100,7 @@ def fetch_rss_headlines(max_items: int = 12) -> list:
         try:
             xml_text = http_get(feed_url)
             root = ET.fromstring(xml_text)
-            for node in root.findall(".//item")[:6]:
+            for node in root.findall(".//item")[:5]:
                 title = (node.findtext("title") or "").strip()
                 link = (node.findtext("link") or "").strip()
                 pub = (node.findtext("pubDate") or "").strip()
@@ -148,7 +149,7 @@ def main():
         diffs.append("EL NINO UPDATE: " + new_el_nino.get("oddsText", "")[:140])
     data["elNino"] = new_el_nino
 
-    headlines = fetch_rss_headlines(max_items=12)
+    headlines = fetch_rss_headlines(max_items=18)
     if headlines:
         new_top = headlines[0].get("title", "")
         if new_top and new_top != prev_top_title and prev_top_title:
