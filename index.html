@@ -223,6 +223,7 @@
       <button data-tab="cal" class="btn-fn"><span class="mr-1 opacity-75">F7</span>CAL</button>
       <button data-tab="data" class="btn-fn"><span class="mr-1 opacity-75">F8</span>DATA</button>
       <button data-tab="cyb" class="btn-fn border-[#38bdf8]/40 text-[#38bdf8]"><span class="mr-1 opacity-75">F9</span>CYB·Q</button>
+      <button data-tab="cry" class="btn-fn border-[#f5c518]/40 text-[#f5c518]"><span class="mr-1 opacity-75">F10</span>CRYPTO</button>
       <div class="ml-auto flex items-center gap-2 pl-3 text-[10px] text-[#667080] whitespace-nowrap">
         <span>5 REPORTS: IMF · GS · BII · SSGA · JPM</span>
       </div>
@@ -357,6 +358,7 @@
             <button class="btn-chip news-filter" data-nfilter="MACRO">MACRO</button>
             <button class="btn-chip news-filter" data-nfilter="ENERGY">ENERGY</button>
             <button class="btn-chip news-filter" data-nfilter="CYBER">CYBER</button>
+            <button class="btn-chip news-filter" data-nfilter="CRYPTO">CRYPTO</button>
             <span id="topNewsStamp" class="text-[#667080] text-[10px] ml-1">AUTO-SYNC</span>
           </div>
         </div>
@@ -919,6 +921,113 @@
               </tr>
             </thead>
             <tbody id="riskCountriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F10: CRYPTO & FUTURES RISK ==================== -->
+    <section id="tab-cry" class="tab-panel hidden space-y-3">
+      <!-- TOP KPI STRIP -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 tabular-nums">
+        <div class="panel p-2.5 border-[#f5c518]/40">
+          <div class="text-[10px] text-[#f5c518] tracking-wider">BTC / USD (AUTO-SYNC)</div>
+          <div id="cryBtcVal" class="text-[19px] font-bold text-[#f5c518] mt-0.5">~$47,100</div>
+          <div id="cryBtcSub" class="text-[10px] text-[#9aa4b2]">Jan 2 '27 · ATH $126.2k</div>
+        </div>
+        <div class="panel p-2.5">
+          <div class="text-[10px] text-[#667080] tracking-wider">BTC FUTURES OI</div>
+          <div class="text-[19px] font-bold text-[#38bdf8] mt-0.5">$33.37B</div>
+          <div class="text-[10px] text-[#ff5b52]">−5.02% 24h · CoinGlass</div>
+        </div>
+        <div class="panel p-2.5">
+          <div class="text-[10px] text-[#667080] tracking-wider">FUNDING / 24H LIQ</div>
+          <div class="text-[19px] font-bold text-[#00d26a] mt-0.5">+0.0016%</div>
+          <div class="text-[10px] text-[#9aa4b2]">24h Liqs: $258.41M</div>
+        </div>
+        <div class="panel p-2.5">
+          <div class="text-[10px] text-[#667080] tracking-wider">BTC OPTIONS IV (JAN '27)</div>
+          <div class="text-[19px] font-bold text-[#d8b4fe] mt-0.5">56.73%</div>
+          <div class="text-[10px] text-[#9aa4b2]">Put/Call OI: 1.66 (defensive)</div>
+        </div>
+        <div class="panel p-2.5 border-[#ff3b30]/40">
+          <div class="text-[10px] text-[#ff5b52] tracking-wider">SOL / SENTIMENT</div>
+          <div id="crySolVal" class="text-[19px] font-bold text-[#ff5b52] mt-0.5">~$60.00</div>
+          <div id="crySolSub" class="text-[10px] text-[#9aa4b2]">Extreme Fear · −56% '26</div>
+        </div>
+      </div>
+
+      <!-- VERIFIED CRYPTO RISKS & CATALYSTS (FULL WIDTH) -->
+      <div>
+        <div class="panel">
+          <div class="panel-hdr">
+            <span>// VERIFIED CRYPTO RISKS &amp; CATALYSTS (JAN 2, 2027)</span>
+            <span class="badge badge-breach">ELEVATED RISK</span>
+          </div>
+          <div class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px]">
+            <div class="bg-[#0d0f13] border border-[#ff3b30]/40 p-2.5">
+              <div class="text-[#ff5b52] font-bold mb-1">1. BINANCE WALLET / RELAY INCIDENT</div>
+              <p class="text-[#c5cdd8]">Jan 1–2, 2027 (Reuters): Binance Wallet suspended third-party <strong>Relay Protocol</strong> cross-chain service after a security incident. Lost funds were in Relay's custodial contracts; no Binance bridge losses reported yet, no resume ETA.</p>
+            </div>
+            <div class="bg-[#0d0f13] border border-[#f5c518]/40 p-2.5">
+              <div class="text-[#f5c518] font-bold mb-1">2. MACRO &amp; ETF OUTFLOW DRAG</div>
+              <p class="text-[#c5cdd8]">US spot BTC ETFs logged <strong>~$7.3B net outflows in 2026</strong> (first outflow year vs +$35.2B in '24 &amp; +$21.3B in '25). Hawkish FOMC (85% Jan hike odds) &amp; US 10Y &gt;5% keep high-beta crypto pressured.</p>
+            </div>
+            <div class="bg-[#0d0f13] border border-[#d8b4fe]/40 p-2.5">
+              <div class="text-[#d8b4fe] font-bold mb-1">3. QUANTUM FUD &amp; CASCADE RISK</div>
+              <p class="text-[#c5cdd8]">Dec 2 NSA PQC warning sparked a <strong>−29% BTC drop in 57 hrs</strong> ($58.8k → $41.9k) with <strong>~$2B longs liquidated</strong>. ~6.9M BTC (~34%) sit on exposed public keys.</p>
+            </div>
+            <div class="bg-[#0d0f13] border border-[#38bdf8]/40 p-2.5">
+              <div class="text-[#38bdf8] font-bold mb-1">4. ALTCOIN DIVERGENCE &amp; LEVELS</div>
+              <p class="text-[#c5cdd8]"><strong>ETH</strong> fell ~47% in 2026 (ETH/SOL ≈ 26.50). <strong>SOL</strong> down 56% thru mid-Dec despite $1.39B spot ETF inflows (Sup: $58.38/$56.97/$54.80; Res: $61.95/$64.12/$65.52). <strong>XRP</strong> ~$0.74.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRYPTO RISK CHECKLIST TABLE -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// CRYPTO FUTURES RISK MATRIX — MACRO · SECURITY · DERIVATIVES</span>
+          <span id="cryStamp" class="text-[#9aa4b2]">BASELINE: JAN 2, 2027</span>
+        </div>
+        <div class="scroll-x">
+          <table class="t-table tabular-nums">
+            <thead>
+              <tr><th>Risk Vector</th><th>Severity</th><th>Verified Reading / Event</th><th>Futures Trading Implication</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-[#e8ecf1]">Liquidity &amp; Cascade Risk</td>
+                <td><span class="badge badge-breach">HIGH</span></td>
+                <td class="text-[#ff5b52]">$33.37B BTC OI · $258.41M 24h liqs</td>
+                <td class="text-[#c5cdd8]">Keep stops wide of clusters; avoid &gt;10× on weekend/news spikes.</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-[#e8ecf1]">Options Skew (Barchart Jan '27)</td>
+                <td><span class="badge badge-watch">DEFENSIVE</span></td>
+                <td class="text-[#f5c518]">IV 56.73% · Put/Call OI 1.66 (Prem 22.71×)</td>
+                <td class="text-[#c5cdd8]">Heavy put hedging shows traders bracing for downside volatility.</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-[#e8ecf1]">Custody / Bridge Exploit Risk</td>
+                <td><span class="badge badge-breach">ACTIVE</span></td>
+                <td class="text-[#ff5b52]">Relay Protocol suspended (Jan 1–2, '27)</td>
+                <td class="text-[#c5cdd8]">Avoid leaving idle margin on cross-chain bridges or single venues.</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-[#e8ecf1]">Macro Rate Shock (Jan 27 FOMC)</td>
+                <td><span class="badge badge-breach">HIGH</span></td>
+                <td class="text-[#38bdf8]">85% Jan hike odds · US 10Y 5.07–5.09%</td>
+                <td class="text-[#c5cdd8]">Tighter USD liquidity hits altcoin perps harder than BTC.</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-[#e8ecf1]">Geopolitical / Tariff Headlines</td>
+                <td><span class="badge badge-watch">ELEVATED</span></td>
+                <td class="text-[#f5c518]">US–Canada auto tariffs · Hormuz tankers</td>
+                <td class="text-[#c5cdd8]">24/7 crypto often absorbs weekend risk-off shocks before TradFi opens.</td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </div>
@@ -1653,7 +1762,7 @@
   document.getElementById("cmdForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const raw = document.getElementById("cmdInput").value.trim().toLowerCase();
-    const map = { top: "top", f1: "top", trig: "trig", f2: "trig", mat: "mat", f3: "mat", cred: "cred", f4: "cred", curv: "curv", f5: "curv", risk: "risk", f6: "risk", cal: "cal", f7: "cal", data: "data", f8: "data", rss: "data", can: "top", cyb: "cyb", f9: "cyb", cyber: "cyb", quantum: "cyb", map: "cyb" };
+    const map = { top: "top", f1: "top", trig: "trig", f2: "trig", mat: "mat", f3: "mat", cred: "cred", f4: "cred", curv: "curv", f5: "curv", risk: "risk", f6: "risk", cal: "cal", f7: "cal", data: "data", f8: "data", rss: "data", can: "top", cyb: "cyb", f9: "cyb", cyber: "cyb", quantum: "cyb", map: "cyb", cry: "cry", f10: "cry", crypto: "cry", btc: "cry", fut: "cry" };
     if (map[raw]) {
       switchTab(map[raw]);
       document.getElementById("cmdInput").value = "";
@@ -1665,7 +1774,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-    const fMap = { F1: "top", F2: "trig", F3: "mat", F4: "cred", F5: "curv", F6: "risk", F7: "cal", F8: "data", F9: "cyb" };
+    const fMap = { F1: "top", F2: "trig", F3: "mat", F4: "cred", F5: "curv", F6: "risk", F7: "cal", F8: "data", F9: "cyb", F10: "cry" };
     if (fMap[e.key]) {
       e.preventDefault();
       switchTab(fMap[e.key]);
@@ -2001,6 +2110,19 @@
       state.values = { ...state.values, ...payload.values };
       if (payload.fieldMeta) state.fieldMeta = { ...DEFAULT_FIELD_META, ...payload.fieldMeta };
       if (payload.timestamp) state.timestamp = payload.timestamp;
+      if (payload.crypto && payload.crypto.btcUsd) {
+        const cr = payload.crypto;
+        const bv = document.getElementById("cryBtcVal");
+        const bs = document.getElementById("cryBtcSub");
+        const sv = document.getElementById("crySolVal");
+        const ss = document.getElementById("crySolSub");
+        const cs = document.getElementById("cryStamp");
+        if (bv) bv.textContent = "$" + Math.round(cr.btcUsd).toLocaleString();
+        if (bs) bs.textContent = `24h: ${cr.btc24h >= 0 ? "+" : ""}${cr.btc24h}% · ATH $126.2k`;
+        if (sv && cr.solUsd) sv.textContent = "$" + cr.solUsd.toFixed(2);
+        if (ss && cr.solUsd) ss.textContent = `24h: ${cr.sol24h >= 0 ? "+" : ""}${cr.sol24h}% · ETH $${Math.round(cr.ethUsd || 0).toLocaleString()}`;
+        if (cs) cs.textContent = `LIVE: ${cr.updatedUtc || "AUTO"} (${cr.source || "CoinGecko"})`;
+      }
       refreshAll();
 
       if (Array.isArray(payload.headlines) && payload.headlines.length) {
