@@ -243,6 +243,7 @@
       <button data-tab="data" class="btn-fn"><span class="mr-1 opacity-75">F8</span>DATA</button>
       <button data-tab="cyb" class="btn-fn border-[#38bdf8]/40 text-[#38bdf8]"><span class="mr-1 opacity-75">F9</span>CYB·Q</button>
       <button data-tab="cry" class="btn-fn border-[#f5c518]/40 text-[#f5c518]"><span class="mr-1 opacity-75">F10</span>CRYPTO</button>
+      <button data-tab="today" class="btn-fn border-[#ff2d2d]/60 text-[#ff8a80]"><span class="mr-1 opacity-75">F11</span>TODAY</button>
       <div class="ml-auto flex items-center gap-2 pl-3 text-[10px] text-[#667080] whitespace-nowrap">
         <span>5 REPORTS: IMF · GS · BII · SSGA · JPM</span>
       </div>
@@ -1246,6 +1247,225 @@
       </div>
     </section>
 
+    <!-- ==================== F11: TODAY'S NEWS, KEY DATA & CATALYSTS ==================== -->
+    <section id="tab-today" class="tab-panel hidden space-y-3">
+      <!-- TOP STATUS STRIP -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 tabular-nums">
+        <div class="panel p-2 border-[#ff2d2d]/50">
+          <div class="text-[9px] text-[#ff5b52] tracking-wider">SESSION / DATE</div>
+          <div class="text-[14px] font-bold text-[#f0f0f0] mt-0.5">SAT JAN 2, 2027</div>
+          <div class="text-[9px] text-[#9aa4b2]">TradFi Closed · 24/7 Perps Live</div>
+        </div>
+        <div class="panel p-2 border-[#ff9900]/40">
+          <div class="text-[9px] text-[#ff9900] tracking-wider">BTC / USD (LIVE SYNC)</div>
+          <div id="tdBtcVal" class="text-[14px] font-bold text-[#ffc107] mt-0.5">$47,149</div>
+          <div id="tdBtcSub" class="text-[9px] text-[#ff5b52]">Low $46,346 · −4.3% 24h</div>
+        </div>
+        <div class="panel p-2 border-[#ff2d2d]/40">
+          <div class="text-[9px] text-[#ff5b52] tracking-wider">CRYPTO FEAR &amp; GREED</div>
+          <div class="text-[14px] font-bold text-[#ff2d2d] mt-0.5">12 / 100</div>
+          <div class="text-[9px] text-[#9aa4b2]">Extreme Fear (was 19 Jan 1)</div>
+        </div>
+        <div class="panel p-2">
+          <div class="text-[9px] text-[#667080] tracking-wider">BRENT PERP PROXY</div>
+          <div class="text-[14px] font-bold text-[#00c853] mt-0.5">~$95.00</div>
+          <div class="text-[9px] text-[#9aa4b2]">Hyperliquid · Dec 31 $90.33</div>
+        </div>
+        <div class="panel p-2">
+          <div class="text-[9px] text-[#667080] tracking-wider">US COPPER (15% TARIFF)</div>
+          <div class="text-[14px] font-bold text-[#4da6ff] mt-0.5">$6.08/lb</div>
+          <div class="text-[9px] text-[#00c853]">+11% · Tariff eff. Jan 1</div>
+        </div>
+        <div class="panel p-2 border-[#4da6ff]/40">
+          <div class="text-[9px] text-[#4da6ff] tracking-wider">NEXT MAIN RELEASE</div>
+          <div class="text-[14px] font-bold text-[#4da6ff] mt-0.5">NFP · JAN 8</div>
+          <div class="text-[9px] text-[#9aa4b2]">13:30 UTC · Exp +70–75K</div>
+        </div>
+      </div>
+
+      <!-- 1. TODAY'S BREAKING BRIEFING -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// TODAY'S BREAKING BRIEFING — SATURDAY, JANUARY 2, 2027</span>
+          <span class="badge badge-breach">GEO SHOCK ACTIVE</span>
+        </div>
+        <div class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px]">
+          <div class="bg-black border border-[#ff2d2d]/50 p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="text-[#ff2d2d] font-bold mb-1">1. US / ISRAEL STRIKES ON IRAN</div>
+              <p class="text-[#d0d0d0]">Fresh strikes hit Iran early Jan 2 (explosions reported in Tehran &amp; Mashhad); Iran responded with missiles. Decentralized <strong>Hyperliquid Brent perps hit ~$95/bbl</strong> (vs $90.33 Dec 31 close) — gap-up risk into Mon Jan 4 reopen.</p>
+            </div>
+            <div class="mt-2 pt-1.5 border-t border-[#222] text-[10px] text-[#777] tabular-nums">RELEASED: <span class="text-[#b5b5b5]">Jan 2, 2027 · early UTC (BigGo / AP)</span></div>
+          </div>
+          <div class="bg-black border border-[#ff9900]/40 p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="text-[#ff9900] font-bold mb-1">2. BTC PLUNGE &amp; EXTREME FEAR</div>
+              <p class="text-[#d0d0d0]">BTC dropped <strong>&gt;$2,000 in &lt;1 hr</strong> ($49,345 → ~$47,100; overnight low <strong>$46,346</strong>). Fear &amp; Greed fell <strong>19 → 12</strong>. Dec 31 US spot BTC ETF outflow: <strong>−$32.4M</strong> (Farside prelim).</p>
+            </div>
+            <div class="mt-2 pt-1.5 border-t border-[#222] text-[10px] text-[#777] tabular-nums">RELEASED: <span class="text-[#b5b5b5]">Jan 2, 2027 · 03:51–04:04 UTC (CryptoTicker)</span></div>
+          </div>
+          <div class="bg-black border border-[#4da6ff]/40 p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="text-[#4da6ff] font-bold mb-1">3. 15% US COPPER TARIFF LIVE</div>
+              <p class="text-[#d0d0d0]">US 15% tariff on refined copper imports took effect <strong>Jan 1, 2027</strong> (scheduled to rise to 30% in early 2028). Copper spiked ~20% intraday before holding <strong>+11% at $6.08/lb</strong>.</p>
+            </div>
+            <div class="mt-2 pt-1.5 border-t border-[#222] text-[10px] text-[#777] tabular-nums">RELEASED: <span class="text-[#b5b5b5]">Jan 1–2, 2027 (effective Jan 1)</span></div>
+          </div>
+          <div class="bg-black border border-[#ff2d2d]/40 p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="text-[#ff5b52] font-bold mb-1">4. RELAY PROTOCOL BRIDGE PAUSE</div>
+              <p class="text-[#d0d0d0]">Binance Wallet disabled its third-party <strong>Relay Protocol</strong> cross-chain route after a suspected <strong>~$10.9M EVM exploit</strong> (ZachXBT est.). No Binance bridge user losses confirmed; no restart ETA.</p>
+            </div>
+            <div class="mt-2 pt-1.5 border-t border-[#222] text-[10px] text-[#777] tabular-nums">RELEASED: <span class="text-[#b5b5b5]">Jan 1, 2027 · 08:25 UTC (ZachXBT)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. LIVE AUTO-UPDATING NEWS WIRE (UPDATES THROUGHOUT THE DAY) -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>// LIVE NEWS WIRE — AUTO-UPDATES EVERY 30 MIN THROUGHOUT THE DAY</span>
+          <div class="flex items-center gap-1">
+            <button data-tdfilter="ALL" class="btn-chip td-news-filter active">ALL</button>
+            <button data-tdfilter="MACRO" class="btn-chip td-news-filter">MACRO</button>
+            <button data-tdfilter="ENERGY" class="btn-chip td-news-filter">ENERGY</button>
+            <button data-tdfilter="CYBER" class="btn-chip td-news-filter">CYBER</button>
+            <button data-tdfilter="CRYPTO" class="btn-chip td-news-filter">CRYPTO</button>
+            <span id="tdNewsStamp" class="text-[#ffdd99] ml-2">AWAITING LIVE SYNC</span>
+          </div>
+        </div>
+        <div class="p-2.5 bg-black">
+          <div id="tdNewsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+            <div class="text-[#777]">Awaiting live headlines from data.json (BBC Business, CNBC Economy, OilPrice, The Hacker News, CoinDesk RSS). On GitHub Pages this populates automatically every 30 minutes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. TWO-COLUMN: TODAY'S KEY DATA + WHAT THE MARKET IS WAITING FOR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- LEFT: KEY DATA FOR TODAY (JAN 2, 2027) -->
+        <div class="lg:col-span-5 panel">
+          <div class="panel-hdr">
+            <span>// KEY DATA FOR TODAY (JAN 2, 2027)</span>
+            <span class="text-[#ffdd99]">RAW SNAPSHOT</span>
+          </div>
+          <div class="scroll-x">
+            <table class="t-table tabular-nums text-[11px]">
+              <thead>
+                <tr><th>Metric</th><th>Latest Raw</th><th>Timestamp / Note</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">US Cash Markets</td>
+                  <td class="text-[#ff9900]">CLOSED</td>
+                  <td class="text-[#9aa4b2]">Saturday · Reopens Mon Jan 4</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">BTC / USD Spot</td>
+                  <td id="tdTblBtc" class="text-[#ffc107]">$47,149</td>
+                  <td class="text-[#9aa4b2]">Overnight low $46,346</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">ETH / USD Spot</td>
+                  <td id="tdTblEth" class="text-[#4da6ff]">~$1,526</td>
+                  <td class="text-[#9aa4b2]">−3%+ 24h on Iran news</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">SOL / USD Spot</td>
+                  <td id="tdTblSol" class="text-[#ff5b52]">~$60.00</td>
+                  <td class="text-[#9aa4b2]">−5.5% overnight</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">US 10Y Treasury</td>
+                  <td class="text-[#4da6ff]">5.06%–5.20%</td>
+                  <td class="text-[#9aa4b2]">FRED Dec 30 / Dec 31 close</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">Brent Crude</td>
+                  <td class="text-[#00c853]">$90.33 (Perp ~$95)</td>
+                  <td class="text-[#9aa4b2]">Dec 31 close + Hyperliquid</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">WTI Crude (Feb '27)</td>
+                  <td class="text-[#00c853]">$80.87</td>
+                  <td class="text-[#9aa4b2]">Dec 31 close</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">USD/JPY</td>
+                  <td class="text-[#ff2d2d]">161.83–162.28</td>
+                  <td class="text-[#9aa4b2]">Near ¥163 intervention zone</td>
+                </tr>
+                <tr>
+                  <td class="text-[#f0f0f0] font-bold">Spot BTC ETF Flow</td>
+                  <td class="text-[#ff5b52]">−$32.4M</td>
+                  <td class="text-[#9aa4b2]">Dec 31 prelim (Farside)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RIGHT: WHAT THE MARKET IS WAITING FOR -->
+        <div class="lg:col-span-7 panel">
+          <div class="panel-hdr">
+            <span>// WHAT THE MARKET IS WAITING FOR (WEEK OF JAN 4–8 &amp; JAN FOMC)</span>
+            <span class="badge badge-watch">HIGH VOL WEEK</span>
+          </div>
+          <div class="scroll-x">
+            <table class="t-table tabular-nums text-[11px]">
+              <thead>
+                <tr><th>Date / UTC</th><th>Catalyst / Release</th><th>Exp / Prev</th><th>Why Raw Desks Watch It</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-[#ff9900] whitespace-nowrap">Mon Jan 4 · 01:45</td>
+                  <td class="font-bold text-[#f0f0f0]">CN Mfg PMI + Global Reopen</td>
+                  <td class="text-[#4da6ff]">Exp 51.3</td>
+                  <td class="text-[#b5b5b5]">First TradFi pricing of Iran strikes &amp; ~$95 perp Brent.</td>
+                </tr>
+                <tr>
+                  <td class="text-[#ff9900] whitespace-nowrap">Tue Jan 5 · 15:00</td>
+                  <td class="font-bold text-[#f0f0f0]">US ISM Mfg PMI + JOLTS</td>
+                  <td class="text-[#4da6ff]">55.0–55.1 / 7.75M</td>
+                  <td class="text-[#b5b5b5]">Also FR/DE prelim CPI (07:45 / 13:00 UTC, exp 2.9%).</td>
+                </tr>
+                <tr>
+                  <td class="text-[#ff9900] whitespace-nowrap">Wed Jan 6 · 10:00</td>
+                  <td class="font-bold text-[#f0f0f0]">Eurozone Flash CPI + US ADP</td>
+                  <td class="text-[#4da6ff]">EU 3.7% YoY</td>
+                  <td class="text-[#b5b5b5]">ADP at 13:15 UTC; key inflation check post-LNG ban.</td>
+                </tr>
+                <tr>
+                  <td class="text-[#ff9900] whitespace-nowrap">Thu Jan 7 · 13:30</td>
+                  <td class="font-bold text-[#f0f0f0]">US Jobless Claims + ISM Svc</td>
+                  <td class="text-[#4da6ff]">193K / 55.3</td>
+                  <td class="text-[#b5b5b5]">4-wk avg 186K; watch state cyberattack distortion risk.</td>
+                </tr>
+                <tr>
+                  <td class="text-[#ff2d2d] font-bold whitespace-nowrap">Fri Jan 8 · 13:30</td>
+                  <td class="font-bold text-[#ff2d2d]">US Nonfarm Payrolls (Dec)</td>
+                  <td class="text-[#ffc107]">+70–75K (prev −6K)</td>
+                  <td class="text-[#f0f0f0]">Main event: Unemp exp 4.0–4.1%; wages +0.3% MoM (3.2% YoY). Last jobs report before Jan FOMC.</td>
+                </tr>
+                <tr>
+                  <td class="text-[#ff9900] whitespace-nowrap">Fri Jan 8 · 13:30</td>
+                  <td class="font-bold text-[#f0f0f0]">CA Jobs + US Mich Sent</td>
+                  <td class="text-[#4da6ff]">6.4% / 55.8</td>
+                  <td class="text-[#b5b5b5]">Michigan prelim at 15:00 UTC (inflation expectations).</td>
+                </tr>
+                <tr>
+                  <td class="text-[#4da6ff] font-bold whitespace-nowrap">Jan 26–27 · 19:00</td>
+                  <td class="font-bold text-[#4da6ff]">FOMC Rate Decision</td>
+                  <td class="text-[#ffc107]">25 bps hike odds</td>
+                  <td class="text-[#b5b5b5]">Follows two 2026 hikes; BoJ (Jan 21–22) &amp; BoC (Jan 27).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="border-t border-[#1e222a] bg-[#07080a] px-3 py-1.5 text-[10px] text-[#667080] flex flex-wrap justify-between gap-2">
@@ -1975,7 +2195,7 @@
   document.getElementById("cmdForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const raw = document.getElementById("cmdInput").value.trim().toLowerCase();
-    const map = { top: "top", f1: "top", trig: "trig", f2: "trig", mat: "mat", f3: "mat", cred: "cred", f4: "cred", curv: "curv", f5: "curv", risk: "risk", f6: "risk", cal: "cal", f7: "cal", data: "data", f8: "data", rss: "data", can: "top", cyb: "cyb", f9: "cyb", cyber: "cyb", quantum: "cyb", map: "cyb", cry: "cry", f10: "cry", crypto: "cry", btc: "cry", fut: "cry" };
+    const map = { top: "top", f1: "top", trig: "trig", f2: "trig", mat: "mat", f3: "mat", cred: "cred", f4: "cred", curv: "curv", f5: "curv", risk: "risk", f6: "risk", cal: "cal", f7: "cal", data: "data", f8: "data", rss: "data", can: "top", cyb: "cyb", f9: "cyb", cyber: "cyb", quantum: "cyb", map: "cyb", cry: "cry", f10: "cry", crypto: "cry", btc: "cry", fut: "cry", today: "today", f11: "today", now: "today", news: "today", brief: "today", week: "today", wait: "today" };
     if (map[raw]) {
       switchTab(map[raw]);
       document.getElementById("cmdInput").value = "";
@@ -1987,7 +2207,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-    const fMap = { F1: "top", F2: "trig", F3: "mat", F4: "cred", F5: "curv", F6: "risk", F7: "cal", F8: "data", F9: "cyb", F10: "cry" };
+    const fMap = { F1: "top", F2: "trig", F3: "mat", F4: "cred", F5: "curv", F6: "risk", F7: "cal", F8: "data", F9: "cyb", F10: "cry", F11: "today" };
     if (fMap[e.key]) {
       e.preventDefault();
       switchTab(fMap[e.key]);
@@ -2331,6 +2551,16 @@
         const ss = document.getElementById("crySolSub");
         const cs = document.getElementById("cryStamp");
         if (bv) bv.textContent = "$" + Math.round(cr.btcUsd).toLocaleString();
+        const tdb = document.getElementById("tdBtcVal");
+        const tdbs = document.getElementById("tdBtcSub");
+        const ttb = document.getElementById("tdTblBtc");
+        const tte = document.getElementById("tdTblEth");
+        const tts = document.getElementById("tdTblSol");
+        if (tdb) tdb.textContent = "$" + Math.round(cr.btcUsd).toLocaleString();
+        if (tdbs) tdbs.textContent = `24h: ${cr.btc24h >= 0 ? "+" : ""}${cr.btc24h}% · ${cr.updatedUtc || "LIVE"}`;
+        if (ttb) ttb.textContent = "$" + Math.round(cr.btcUsd).toLocaleString();
+        if (tte && cr.ethUsd) tte.textContent = "$" + Math.round(cr.ethUsd).toLocaleString();
+        if (tts && cr.solUsd) tts.textContent = "$" + cr.solUsd.toFixed(2);
         if (bs) bs.textContent = `24h: ${cr.btc24h >= 0 ? "+" : ""}${cr.btc24h}% · ATH $126.2k`;
         if (sv && cr.solUsd) sv.textContent = "$" + cr.solUsd.toFixed(2);
         if (ss && cr.solUsd) ss.textContent = `24h: ${cr.sol24h >= 0 ? "+" : ""}${cr.sol24h}% · ETH $${Math.round(cr.ethUsd || 0).toLocaleString()}`;
@@ -2483,6 +2713,9 @@
         const nStamp = document.getElementById("topNewsStamp");
         if (nStamp) nStamp.textContent = "UPDATED: " + (payload.timestamp || "LIVE");
         renderTopNews();
+        const tdSt = document.getElementById("tdNewsStamp");
+        if (tdSt) tdSt.textContent = "UPDATED: " + (payload.timestamp || "LIVE");
+        renderTodayNews();
         const box = document.getElementById("rssHeadlines");
         const pill = document.getElementById("rssStatusPill");
         if (pill) {
@@ -2518,6 +2751,35 @@
   }
 
   updateAlertButton();
+
+  let activeTdFilter = "ALL";
+  function renderTodayNews() {
+    const box = document.getElementById("tdNewsList");
+    if (!box) return;
+    const all = Array.isArray(state.headlines) ? state.headlines : [];
+    const list = activeTdFilter === "ALL" ? all : all.filter(it => (it.tag || "MACRO") === activeTdFilter);
+    if (!list.length) {
+      box.innerHTML = `<div class="text-[#777]">No ${activeTdFilter} items in current feed snapshot.</div>`;
+      return;
+    }
+    box.innerHTML = list.slice(0, 18).map((it, i) => `
+      <a href="${it.link || '#'}" target="_blank" rel="noopener noreferrer"
+         class="block border border-[#222] bg-[#060606] hover:border-[#ff9900] p-2 transition">
+        <div class="flex items-center justify-between gap-2 text-[10px] mb-0.5">
+          <span class="text-[#ff9900] font-bold">${i + 1}) [${it.tag || 'NEWS'}]</span>
+          <span class="text-[#777] tabular-nums">${(it.pubDate || '').slice(0, 22)}</span>
+        </div>
+        <div class="text-[#4da6ff] hover:text-[#ffc107] leading-snug">${it.title || ''}</div>
+      </a>
+    `).join("");
+  }
+  document.querySelectorAll(".td-news-filter").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".td-news-filter").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    activeTdFilter = b.dataset.tdfilter;
+    renderTodayNews();
+  }));
+
   // ===================== BLOOMBERG LAUNCHPAD CHARTS =====================
   const bbCharts = {};
   function makeSparkChart(canvasId, labels, data, color, fillRgba) {
