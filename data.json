@@ -1,6 +1,6 @@
 {
-  "timestamp": "LIVE AUTO (Jan 02, 2027 00:52 UTC)",
-  "updatedAtUtc": "2027-01-02T00:52:00.192434Z",
+  "timestamp": "LIVE AUTO (Jan 02, 2027 01:53 UTC)",
+  "updatedAtUtc": "2027-01-02T01:53:14.923096Z",
   "mode": "live_auto",
   "values": {
     "us10y": 5.06,
@@ -43,6 +43,12 @@
   "headlines": [
     {
       "tag": "MACRO",
+      "title": "North Korean economy supported by Russia and China ties, but gains are uneven",
+      "link": "https://www.investing.com/news/economy-news/north-korean-economy-supported-by-russia-and-china-ties-but-gains-are-uneven-5109729",
+      "pubDate": "2027-01-02 01:18:42"
+    },
+    {
+      "tag": "MACRO",
       "title": "Binance Wallet suspends crypto relay services after security incident",
       "link": "https://www.investing.com/news/economy-news/binance-wallet-suspends-crypto-relay-services-after-security-incident-5109676",
       "pubDate": "2027-01-01 12:00:54"
@@ -70,12 +76,6 @@
       "title": "US stocks stumble to end 2026, down for fourth straight day",
       "link": "https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661",
       "pubDate": "2027-01-01 00:48:24"
-    },
-    {
-      "tag": "MACRO",
-      "title": "Sovereign funds cut US investments as Asia and AI attract more capital",
-      "link": "https://www.investing.com/news/economy-news/sovereign-funds-cut-us-investments-as-asia-and-ai-attract-more-capital-5109580",
-      "pubDate": "2027-01-01 00:06:22"
     },
     {
       "tag": "ENERGY",
