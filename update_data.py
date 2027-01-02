@@ -33,6 +33,7 @@ RSS_FEEDS = [
     ("MACRO", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
     ("ENERGY", "https://oilprice.com/rss/main"),
     ("CYBER", "https://feeds.feedburner.com/TheHackersNews"),
+    ("CRYPTO", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
 ]
 
 NOAA_ENSO_URL = "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
@@ -118,6 +119,27 @@ def fetch_rss_headlines(max_items: int = 12) -> list:
     return items[:max_items]
 
 
+def fetch_coingecko_crypto(existing_crypto: dict) -> dict:
+    url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true"
+    try:
+        raw = json.loads(http_get(url))
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        return {
+            **existing_crypto,
+            "btcUsd": round(raw["bitcoin"]["usd"], 2),
+            "btc24h": round(raw["bitcoin"].get("usd_24h_change", 0.0), 2),
+            "ethUsd": round(raw["ethereum"]["usd"], 2),
+            "eth24h": round(raw["ethereum"].get("usd_24h_change", 0.0), 2),
+            "solUsd": round(raw["solana"]["usd"], 2),
+            "sol24h": round(raw["solana"].get("usd_24h_change", 0.0), 2),
+            "updatedUtc": stamp,
+            "source": "CoinGecko Free API",
+        }
+    except Exception as exc:
+        print(f"[WARN] CoinGecko crypto fetch skipped: {exc}")
+        return existing_crypto
+
+
 def main():
     data = load_existing()
     prev_values = dict(data.get("values", {}))
@@ -149,7 +171,13 @@ def main():
         diffs.append("EL NINO UPDATE: " + new_el_nino.get("oddsText", "")[:140])
     data["elNino"] = new_el_nino
 
-    headlines = fetch_rss_headlines(max_items=18)
+    prev_btc = (data.get("crypto") or {}).get("btcUsd")
+    new_crypto = fetch_coingecko_crypto(data.get("crypto", {}))
+    if prev_btc and new_crypto.get("btcUsd") and abs(new_crypto["btcUsd"] - prev_btc) / prev_btc >= 0.03:
+        diffs.append(f"BTC MOVE >=3%: ${prev_btc:,.0f} -> ${new_crypto['btcUsd']:,.0f}")
+    data["crypto"] = new_crypto
+
+    headlines = fetch_rss_headlines(max_items=22)
     if headlines:
         new_top = headlines[0].get("title", "")
         if new_top and new_top != prev_top_title and prev_top_title:
